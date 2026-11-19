@@ -15,6 +15,13 @@ const token =
   process.env.KV_REST_API_TOKEN ||
   process.env.REDIS_TOKEN;
 
-export const redis = url && token ? new Redis({ url, token }) : null;
+const isValidRestUrl = (u: unknown): u is string =>
+  typeof u === 'string' && u.startsWith('https://');
+
+const isValidToken = (t: unknown): t is string =>
+  typeof t === 'string' && t.length > 0 && t !== '[SENSITIVE]';
+
+export const redis =
+  isValidRestUrl(url) && isValidToken(token) ? new Redis({ url, token }) : null;
 
 export const isRedisConfigured = !!redis;

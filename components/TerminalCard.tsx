@@ -17,8 +17,8 @@ export function TerminalCard({ handle, terminalSettings }: TerminalCardProps) {
   const command = terminalSettings?.commandPrompt || `curl -s https://${handle || 'sv7'}.dev/api/content | jq .profile`;
   const copyText = terminalSettings?.copyButtonText || 'Copy';
   const copiedText = terminalSettings?.copiedText || 'Copied';
-  const expandLabel = terminalSettings?.expandText || 'View payload preview';
-  const collapseLabel = terminalSettings?.collapseText || 'Hide response preview';
+  const expandLabel = terminalSettings?.expandText || 'View JSON output';
+  const collapseLabel = terminalSettings?.collapseText || 'Hide JSON output';
 
   const defaultOutput = JSON.stringify(
     {

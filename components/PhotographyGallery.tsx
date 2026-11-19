@@ -252,19 +252,19 @@ export function PhotographyGallery({
   const isFaEnabled = fa?.enabled !== false;
 
   const faHeroChip = fa?.heroChipText || 'Hong Kong Sixes Coverage';
-  const faEyebrow = fa?.eyebrow || 'Editorial Assignment • Tournament Coverage';
+  const faEyebrow = fa?.eyebrow || 'Tournament Coverage';
   const faBadge = fa?.badge || 'Hong Kong Cricket Sixes';
   const faVenue = fa?.venue || 'Tin Kwong Road Ground';
-  const faTagline = fa?.tagline || 'High-Speed Sports Action • Vertical Cinema';
-  const faTitle = fa?.title || 'Pitch-Side Action & Tournament Cinematography: Hong Kong Sixes';
+  const faTagline = fa?.tagline || 'High-Speed Sports Action & Matchday Reels';
+  const faTitle = fa?.title || 'Pitch-Side Action & Coverage: Hong Kong Sixes';
   const faDescription =
     fa?.description ||
-    `Comprehensive pitch-side coverage of the international Hong Kong Cricket Sixes at Tin Kwong Road Ground. Freezing bat-on-ball power hits and seam rotation at 1/2500s, tracking high-intensity boundary rope athletics, and delivering same-day 4K 60fps vertical reels formatted for real-time tournament engagement on @${instagramHandle}.`;
+    `Pitch-side coverage of the international Hong Kong Cricket Sixes at Tin Kwong Road Ground. Freezing bat-on-ball power hits and seam rotation at 1/2500s, tracking boundary athletics, and delivering same-day 4K 60fps vertical reels on @${instagramHandle}.`;
 
   const faH1Title = fa?.highlight1Title || '1/2500s Action Burst';
   const faH1Desc = fa?.highlight1Desc || 'Freezing high-velocity bat impact, seam spin, and boundary clearances in direct sunlight.';
-  const faH2Title = fa?.highlight2Title || '4K 60fps Vertical Cinema';
-  const faH2Desc = fa?.highlight2Desc || 'Rapid turnaround matchday reels capturing crowd voltage and international team dynamics.';
+  const faH2Title = fa?.highlight2Title || '4K 60fps Vertical Reels';
+  const faH2Desc = fa?.highlight2Desc || 'Matchday reels capturing tournament pace and team dynamics.';
   const faH3Title = fa?.highlight3Title || 'Super-Telephoto Tracking';
   const faH3Desc = fa?.highlight3Desc || 'Sony Full-Frame system with FE 200–600mm G OSS & 70–200mm f/2.8 GM glass.';
   const faH4Title = fa?.highlight4Title || 'Pitch-Side Field Access';
@@ -311,7 +311,7 @@ export function PhotographyGallery({
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span className="text-xs font-mono tracking-widest text-emerald-400 uppercase font-semibold">
-                Visual Archive &bull; Stills &amp; Cinematography
+                Photography &bull; Stills &amp; Video
               </span>
             </div>
 
@@ -360,11 +360,11 @@ export function PhotographyGallery({
 
           <div className="space-y-3 max-w-3xl">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
-              {settings?.title || 'Visual Archive & Cinematography'}
+              {settings?.title || 'Photography & Cinematography'}
             </h1>
             <p className="text-lg text-zinc-400 leading-relaxed">
               {settings?.subtitle ||
-                'Aerospace perspectives, mechanical forms, and terrestrial observations through stills & motion.'}
+                'Sports action, aviation motion, and structural forms captured across Hong Kong.'}
             </p>
           </div>
 
@@ -390,8 +390,8 @@ export function PhotographyGallery({
 
             <div className="px-3.5 py-1.5 rounded-xl bg-zinc-900/60 border border-white/10 text-xs flex items-center gap-2">
               <Compass className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-zinc-400">Sensors:</span>
-              <span className="font-mono text-white">Sony Full-Frame &bull; 4K Cinema</span>
+              <span className="text-zinc-400">Camera:</span>
+              <span className="font-mono text-white">Sony Full-Frame</span>
             </div>
 
             <div className="px-3.5 py-1.5 rounded-xl bg-zinc-900/60 border border-white/10 text-xs flex items-center gap-2">

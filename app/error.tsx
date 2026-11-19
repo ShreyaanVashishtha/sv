@@ -32,7 +32,7 @@ export default function ErrorBoundary({
         </h1>
 
         <p className="text-zinc-400 text-sm leading-relaxed mb-8">
-          An unexpected interface anomaly occurred while rendering this view. You can reload the component or return to the main dashboard.
+          An unexpected error occurred while rendering this view. You can try reloading or return to the homepage.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
@@ -56,7 +56,7 @@ export default function ErrorBoundary({
       </main>
 
       <footer className="py-8 text-center text-xs text-zinc-600 font-mono">
-        <span>sv7.dev &bull; System Resilience</span>
+        <span>sv7.dev</span>
       </footer>
     </div>
   );

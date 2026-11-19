@@ -68,7 +68,7 @@ export default async function PrivacyPage() {
 
             <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-2">
               <h3 className="text-xs font-mono uppercase tracking-wider text-white font-semibold">
-                B. Automated Telemetry &amp; Cookieless Analytics
+                B. Cookieless Web Analytics
               </h3>
               <p className="text-zinc-400 text-xs leading-relaxed">
                 We utilize <strong className="text-zinc-200">Vercel Web Analytics</strong> and <strong className="text-zinc-200">Speed Insights</strong> to monitor technical performance, page render latency, error rates, and aggregate visitor counts. These services operate on a cookieless, privacy-preserving model:
@@ -125,7 +125,7 @@ export default async function PrivacyPage() {
               <strong className="text-zinc-200">Pexels (Canva Germany GmbH):</strong> Serves curated photography assets via high-speed global image CDNs.
             </li>
             <li>
-              <strong className="text-zinc-200">BotId:</strong> Client-side threat intelligence used to verify legitimate human interaction on form dispatches and prevent automated bot spam.
+              <strong className="text-zinc-200">BotId:</strong> Client-side verification used to verify legitimate human interaction on form submissions and prevent automated bot spam.
             </li>
           </ul>
         </section>
@@ -189,7 +189,7 @@ export default async function PrivacyPage() {
             <span>Cookies Policy</span>
           </h2>
           <p>
-            <strong className="text-white">sv7.dev does NOT use third-party advertising cookies, re-targeting pixels, or tracking beacons.</strong> Any storage used is strictly necessary for functional site operation (such as remembering UI toggles or security tokens). Therefore, no intrusive tracking banner is required.
+            <strong className="text-white">sv7.dev does NOT use third-party advertising cookies or tracking pixels.</strong> Any storage used is strictly necessary for functional site operation (such as remembering UI toggles or security tokens). Therefore, no intrusive tracking banner is required.
           </p>
         </section>
 

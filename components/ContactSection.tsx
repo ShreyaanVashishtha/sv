@@ -161,7 +161,7 @@ export function ContactSection({
 
         {/* Two-Column Responsive Balanced Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column (7 cols): Direct Dispatch Form */}
+          {/* Left Column (7 cols): Contact Form */}
           <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-zinc-900/40 border border-white/10 backdrop-blur-xl shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">

@@ -150,7 +150,7 @@ export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseCli
           {/* Technical Specifications Matrix */}
           <div className="space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
-              Engineering Parameters
+              Specifications
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
@@ -179,7 +179,7 @@ export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseCli
               </div>
 
               <div className="p-3 rounded-2xl bg-zinc-900/60 border border-white/5 space-y-1">
-                <span className="text-[10px] text-zinc-500 uppercase block">Machining Tolerance</span>
+                <span className="text-[10px] text-zinc-500 uppercase block">Tolerance</span>
                 <span className="text-white font-semibold flex items-center gap-1.5 truncate">
                   <Activity className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                   <span>{activeModel.tolerances || '±0.05 mm'}</span>
@@ -188,14 +188,14 @@ export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseCli
 
               {activeModel.mass && (
                 <div className="p-3 rounded-2xl bg-zinc-900/60 border border-white/5 space-y-1">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Calculated Mass</span>
+                  <span className="text-[10px] text-zinc-500 uppercase block">Mass</span>
                   <span className="text-white font-semibold">{activeModel.mass}</span>
                 </div>
               )}
 
               {activeModel.dimensions && (
                 <div className="p-3 rounded-2xl bg-zinc-900/60 border border-white/5 space-y-1">
-                  <span className="text-[10px] text-zinc-500 uppercase block">Envelope Dim</span>
+                  <span className="text-[10px] text-zinc-500 uppercase block">Dimensions</span>
                   <span className="text-white font-semibold truncate">{activeModel.dimensions}</span>
                 </div>
               )}
@@ -261,7 +261,7 @@ export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseCli
                 <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 text-[11px] font-mono text-zinc-400 flex items-center justify-between">
                   <span className="flex items-center gap-2">
                     <Shield className="w-3.5 h-3.5 text-zinc-500" />
-                    <span>Proprietary Astrix / Research Model</span>
+                    <span>Astrix Research Assembly</span>
                   </span>
                   <a
                     href="/#contact"

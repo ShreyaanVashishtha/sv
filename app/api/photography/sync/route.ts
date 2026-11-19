@@ -247,7 +247,7 @@ export async function POST(req: NextRequest) {
     const updatedSettings = {
       ...(currentData.photographySettings || {
         title: 'Visual Archive & Photography',
-        subtitle: 'Aerospace perspectives, mechanical forms, and terrestrial observations.',
+        subtitle: 'Sports action, aviation motion, and structural forms captured across Hong Kong.',
       }),
       pexelsProfileUrl: rawProfileUrl,
       pexelsUsername: username,

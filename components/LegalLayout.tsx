@@ -39,7 +39,7 @@ export function LegalLayout({
       name: 'Privacy Policy',
       href: '/privacy',
       icon: ShieldCheck,
-      desc: 'Data practices, telemetry & privacy rights',
+      desc: 'Data practices, analytics & privacy rights',
     },
     {
       slug: 'legal',

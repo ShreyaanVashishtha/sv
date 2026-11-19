@@ -140,7 +140,7 @@ export async function generateMetadata(): Promise<Metadata> {
     const title = `${data.photographySettings?.title || 'Visual Archive & Photography'} — ${data.profile?.name || 'Shreyaan Vashishtha'} | ${siteName}`;
     const description =
       data.photographySettings?.subtitle ||
-      'Curated visual archive featuring aerospace perspectives, structural geometry, urban nocturnes, and Pexels photography by Shreyaan Vashishtha.';
+      'Photography and cinematography portfolio featuring aviation, sports action, and structural geometry across Hong Kong.';
 
     const featuredPhoto = photos.find((p: any) => p.featured) || photos[0];
     const ogImage = featuredPhoto?.src?.large2x || featuredPhoto?.src?.large || '/opengraph-image';
@@ -176,7 +176,7 @@ export async function generateMetadata(): Promise<Metadata> {
   } catch (e) {
     return {
       title: 'Visual Archive & Photography — sv7.dev',
-      description: 'Aerospace perspectives and terrestrial observations through the lens.',
+      description: 'Photography and visual projects by Shreyaan Vashishtha.',
     };
   }
 }

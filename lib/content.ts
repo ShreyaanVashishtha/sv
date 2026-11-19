@@ -113,11 +113,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     ),
     copyButtonText: 'Copy',
     copiedText: 'Copied',
-    expandText: 'View payload preview',
-    collapseText: 'Hide response preview',
+    expandText: 'View JSON response',
+    collapseText: 'Hide JSON response',
   },
   contact: {
-    formTitle: 'Send a Direct Dispatch',
+    formTitle: 'Send a Message',
     subjectLabel: 'Subject / Topic',
     subjectPlaceholder: 'Aerospace inquiry / Collaboration / Tutoring...',
     messageLabel: 'Brief Overview',
@@ -160,9 +160,9 @@ export const DEFAULT_VIDEOS: VideoItem[] = [
   },
   {
     id: 'vid-2',
-    title: 'Nocturne Runway Operations & Thrust Reversal',
+    title: 'Night Runway Operations & Thrust Reversal',
     description: 'Long-exposure motion study of night departures and apron ground handling dynamics with moisture condensation trails.',
-    category: 'Urban & Nocturne',
+    category: 'Urban & Night',
     videoUrl: 'https://images.pexels.com/videos/4774391/pexels-photo-4774391.mp4',
     posterUrl: 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=1200&auto=format&fit=crop&q=80',
     instagramUrl: 'https://www.instagram.com/sv.snap/',
@@ -179,9 +179,9 @@ export const DEFAULT_VIDEOS: VideoItem[] = [
 ];
 
 export const DEFAULT_PHOTOGRAPHY_SETTINGS: PhotographySettings = {
-  title: 'Visual Archive & Cinematography',
-  subtitle: 'Aerospace perspectives, mechanical forms, and terrestrial observations through stills & motion.',
-  bio: 'A curated visual and motion log captured on 35mm & 4K digital sensors — featuring aviation reels on @sv.snap, structural geometry, and nocturne atmospheres.',
+  title: 'Photography & Cinematography',
+  subtitle: 'Sports action, aviation motion, and structural forms captured across Hong Kong.',
+  bio: 'A curated visual log captured on full-frame digital sensors — featuring aviation reels on @sv.snap, pitch-side sports coverage at the Hong Kong Sixes, and architectural geometry.',
   pexelsProfileUrl: 'https://www.pexels.com/collections/portfolio-je8myyb/',
   pexelsUsername: 'shreyaan',
   pexelsCollectionId: 'portfolio-je8myyb',
@@ -191,7 +191,7 @@ export const DEFAULT_PHOTOGRAPHY_SETTINGS: PhotographySettings = {
   enableVideos: true,
   beholdFeedUrl: 'https://feeds.behold.so/1lkLZszNd2q0wm55agTN',
   beholdFeedId: '1lkLZszNd2q0wm55agTN',
-  categories: ['All', 'Aerospace & Aviation', 'Architecture', 'Urban & Nocturne', 'Nature & Textures'],
+  categories: ['All', 'Aerospace & Aviation', 'Architecture', 'Urban & Night', 'Nature & Textures'],
   enableExif: true,
   photosPerPage: 24,
 };
@@ -208,7 +208,7 @@ export const DEFAULT_MODELS: CADModelItem[] = [
   {
     id: 'cad-1',
     title: 'Astrix Dual-Deploy Recovery Avionics Module',
-    description: 'Precision dual-deployment parachute ejection bay engineered for the Astrix Rocketry vehicle. Features dual-redundant barometric altimeter sleds, dual carbon-composite bulkheads, and high-tolerance shear-pin retention rings.',
+    description: 'Dual-deployment parachute bay engineered for the Astrix Rocketry vehicle. Houses barometric altimeter sleds, composite bulkheads, and shear pins for controlled parachute separation.',
     category: 'Aerospace & Rocketry',
     modelUrl: 'procedural:avionics-bay',
     format: 'glb',
@@ -228,8 +228,8 @@ export const DEFAULT_MODELS: CADModelItem[] = [
   },
   {
     id: 'cad-2',
-    title: 'Supersonic Aerodynamic Fin Can Assembly',
-    description: 'Structural fin can assembly with slotted 4-fin retention sleeves, motor casing retaining ring, and 6061-T6 leading-edge supersonic bevels designed to withstand transonic flutter loads.',
+    title: 'Aerodynamic Fin Can Assembly',
+    description: 'Structural fin can assembly with slotted 4-fin retention sleeves and motor casing retaining ring, designed for high-stress aerodynamic flight loads.',
     category: 'Aerospace & Rocketry',
     modelUrl: 'procedural:fin-can',
     format: 'glb',
@@ -249,8 +249,8 @@ export const DEFAULT_MODELS: CADModelItem[] = [
   },
   {
     id: 'cad-3',
-    title: 'Two-Axis Precision Sensor Gimbal',
-    description: 'Ultra-compact, low-backlash dual-axis gimbal mechanism engineered for high-g flight telemetry vibration isolation, housing IMU and optical guidance sensors.',
+    title: 'Two-Axis Camera & Sensor Gimbal',
+    description: 'Compact dual-axis gimbal mechanism designed for camera vibration isolation and tracking.',
     category: 'Robotics & Mechanisms',
     modelUrl: 'procedural:sensor-gimbal',
     format: 'stl',
@@ -271,7 +271,7 @@ export const DEFAULT_MODELS: CADModelItem[] = [
 ];
 
 const DEFAULT_CONTENT: WebsiteData = {
-  version: 2026111801,
+  version: 2026111901,
   profile: {
     name: 'Shreyaan Vashishtha',
     handle: 'shreyaanv',

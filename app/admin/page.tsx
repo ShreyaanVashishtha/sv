@@ -1373,11 +1373,11 @@ export default function AdminPage() {
     customOutput: '',
     copyButtonText: 'Copy',
     copiedText: 'Copied',
-    expandText: 'View payload preview',
-    collapseText: 'Hide response preview',
+    expandText: 'View JSON response',
+    collapseText: 'Hide JSON response',
   };
   const contact = settings.contact || {
-    formTitle: 'Send a Direct Dispatch',
+    formTitle: 'Send a Message',
     subjectLabel: 'Subject / Topic',
     subjectPlaceholder: '',
     messageLabel: 'Brief Overview',
@@ -3333,7 +3333,7 @@ export default function AdminPage() {
               <div>
                 <h2 className="text-base font-bold text-white mb-1">Interactive CLI Terminal Widget</h2>
                 <p className="text-xs text-zinc-400">
-                  Customize the terminal window title, command prompt, copy feedback, and payload preview.
+                  Customize the terminal window title, command prompt, copy feedback, and JSON response preview.
                 </p>
               </div>
 
@@ -4756,7 +4756,7 @@ export default function AdminPage() {
                             },
                           });
                         }}
-                        placeholder="Rapid turnaround matchday reels capturing crowd voltage and international team dynamics."
+                        placeholder="Matchday reels capturing tournament pace and team dynamics."
                         className="w-full px-3 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-xs text-zinc-300 resize-none text-[11px]"
                       />
                     </div>
@@ -6929,7 +6929,7 @@ export default function AdminPage() {
 
                                 <div>
                                   <label className="block text-[10px] font-mono text-zinc-400 uppercase mb-1">
-                                    Machining Tolerances
+                                    Tolerances
                                   </label>
                                   <input
                                     type="text"

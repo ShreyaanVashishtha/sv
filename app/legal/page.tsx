@@ -196,7 +196,7 @@ export default async function LegalPage() {
                     Privacy Policy
                   </div>
                   <div className="text-[10px] text-zinc-500">
-                    Telemetry, telemetry data, and data rights
+                    Analytics, cookies, and data rights
                   </div>
                 </div>
               </div>

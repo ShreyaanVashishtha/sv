@@ -61,9 +61,9 @@ export function Hero({
     (m) => m && m.label && m.value !== undefined && m.value !== ''
   );
 
-  // Avoid duplicating contact link in socials if Direct Dispatch button is already visible
+  // Avoid duplicating contact link in socials if contact button is already visible
   const cleanSocials = (socials || []).filter((s) => {
-    if (hideRawEmail && (s.url === '#contact' || s.name.toLowerCase().includes('dispatch'))) {
+    if (hideRawEmail && (s.url === '#contact' || s.name.toLowerCase().includes('dispatch') || s.name.toLowerCase().includes('contact'))) {
       return false;
     }
     if (!cvUrl && s.url.includes('linkedin.com')) {

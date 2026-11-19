@@ -109,7 +109,7 @@ export default async function TermsPage() {
           </p>
           <ul className="list-disc pl-5 space-y-1.5 text-zinc-400">
             <li>Attempt to probe, scan, or breach the security or authentication measures of the Website, admin interfaces, or API endpoints.</li>
-            <li>Submit malicious, abusive, spam, or fraudulent payloads through the contact forms or communication channels.</li>
+            <li>Submit malicious, abusive, spam, or unauthorized submissions through the contact forms or communication channels.</li>
             <li>Impersonate any individual or misrepresent your affiliation with Shreyaan Vashishtha or academic institutions.</li>
             <li>Deploy automated scripts, bots, spiders, or scrapers that place disproportionate loads on server infrastructure.</li>
           </ul>
@@ -124,7 +124,7 @@ export default async function TermsPage() {
             <span>Technical Demonstrations &amp; Engineering Disclaimers</span>
           </h2>
           <p>
-            The technical projects, simulations, flight descent systems, 3D CAD assemblies, firmware snippets, and rocketry telemetry showcased on this Website represent academic, experimental, and exploratory engineering work. They are presented for demonstration, educational, and portfolio purposes only.
+            The technical projects, simulations, flight descent systems, 3D CAD assemblies, firmware snippets, and engineering data showcased on this Website represent academic, experimental, and exploratory engineering work. They are presented for demonstration, educational, and portfolio purposes only.
           </p>
           <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 space-y-2">
             <div>
@@ -220,7 +220,7 @@ export default async function TermsPage() {
                     Privacy Policy
                   </div>
                   <div className="text-[10px] text-zinc-500">
-                    Telemetry, telemetry data, and data rights
+                    Analytics, cookies, and data rights
                   </div>
                 </div>
               </div>
