@@ -271,7 +271,7 @@ export const DEFAULT_MODELS: CADModelItem[] = [
 ];
 
 const DEFAULT_CONTENT: WebsiteData = {
-  version: 2026111901,
+  version: 1800000000000,
   profile: {
     name: 'Shreyaan Vashishtha',
     handle: 'shreyaanv',
@@ -461,7 +461,7 @@ export async function getContent(): Promise<WebsiteData> {
 
 export async function saveContent(data: WebsiteData): Promise<boolean> {
   try {
-    data.version = Date.now();
+    data.version = Math.max(Date.now(), (data.version || 0) + 1);
 
     // Sanitize passkey: ensure 'admin' is never stored
     if (
