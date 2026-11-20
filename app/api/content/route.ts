@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getContent, saveContent } from '@/lib/content';
 import { verifySession } from '@/lib/auth';
 import { WebsiteData } from '@/types/content';
@@ -67,6 +68,12 @@ export async function POST(request: NextRequest) {
     const success = await saveContent(updatedData);
     if (!success) {
       return NextResponse.json({ error: 'Failed to write content to storage' }, { status: 500 });
+    }
+
+    try {
+      revalidatePath('/');
+    } catch (e) {
+      // Ignored in non-SSR contexts
     }
 
     return NextResponse.json({

@@ -42,6 +42,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   cvUrl: '',
   contactMessage: 'Interested in aerospace engineering, Astrix rocketry, IB tutoring, or technical collaboration? Reach out directly.',
   footerNote: 'Crafted with precision for sv7.dev. Mechanical & Aerospace Engineering @ HKUST.',
+  showProjectImages: true,
   sectionVisibility: {
     heroMetrics: true,
     projects: true,
@@ -271,7 +272,7 @@ export const DEFAULT_MODELS: CADModelItem[] = [
 ];
 
 const DEFAULT_CONTENT: WebsiteData = {
-  version: 1800000000000,
+  version: 1800000000001,
   profile: {
     name: 'Shreyaan Vashishtha',
     handle: 'shreyaanv',
@@ -360,6 +361,7 @@ function mergeWithDefaults(parsed: any): WebsiteData {
       faviconUrl: parsed?.settings?.faviconUrl ?? DEFAULT_SETTINGS.faviconUrl,
       twitterHandle: parsed?.settings?.twitterHandle ?? DEFAULT_SETTINGS.twitterHandle,
       canonicalUrl: parsed?.settings?.canonicalUrl ?? DEFAULT_SETTINGS.canonicalUrl,
+      showProjectImages: parsed?.settings?.showProjectImages !== false,
       sectionVisibility: {
         ...DEFAULT_SETTINGS.sectionVisibility,
         ...(parsed?.settings?.sectionVisibility || {}),

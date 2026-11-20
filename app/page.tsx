@@ -62,6 +62,7 @@ export default async function HomePage() {
               eyebrow={headings.projectsEyebrow}
               title={headings.projectsTitle}
               subtitle={headings.projectsSubtitle}
+              showImages={data.settings?.showProjectImages !== false}
             />
           </AnimateIn>
         ) : null;

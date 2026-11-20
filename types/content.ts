@@ -230,6 +230,7 @@ export interface SiteSettings {
   cvUrl?: string;
   contactMessage: string;
   footerNote: string;
+  showProjectImages?: boolean;
   sectionVisibility: SectionVisibility;
   sectionOrder?: string[];
   header?: HeaderSettings;

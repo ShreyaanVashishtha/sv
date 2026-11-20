@@ -71,6 +71,7 @@ import {
   Video,
   Trophy,
   Zap,
+  ImageIcon,
 } from 'lucide-react';
 
 interface InboxMessage {
@@ -2572,6 +2573,50 @@ export default function AdminPage() {
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Project</span>
                 </button>
+              </div>
+
+              {/* Homepage Project Images Display Control */}
+              <div className="p-4 sm:p-5 rounded-2xl bg-zinc-900/60 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-white mt-0.5">
+                    <ImageIcon className="w-4 h-4 text-cyan-400" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-white">Project Card Images</span>
+                      <span
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+                          data.settings?.showProjectImages !== false
+                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
+                            : 'bg-zinc-800 border-white/10 text-zinc-400'
+                        }`}
+                      >
+                        {data.settings?.showProjectImages !== false ? 'Visible on Homepage' : 'Hidden on Homepage'}
+                      </span>
+                    </div>
+                    <p className="text-xs text-zinc-400 mt-1">
+                      Toggle project visual image banners on the front page. Turning this off switches the section to a clean, text-focused engineering card layout.
+                    </p>
+                  </div>
+                </div>
+
+                <label className="relative inline-flex items-center cursor-pointer shrink-0 self-end sm:self-center">
+                  <input
+                    type="checkbox"
+                    checked={data.settings?.showProjectImages !== false}
+                    onChange={(e) => {
+                      setData({
+                        ...data,
+                        settings: {
+                          ...data.settings,
+                          showProjectImages: e.target.checked,
+                        },
+                      });
+                    }}
+                    className="sr-only peer"
+                  />
+                  <div className="w-9 h-5 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-white peer-checked:after:bg-black"></div>
+                </label>
               </div>
 
               <div className="space-y-4">
@@ -7167,6 +7212,40 @@ export default function AdminPage() {
                       </label>
                     </div>
                   ))}
+                </div>
+              </div>
+
+              {/* Section-Specific Display Options */}
+              <div className="pt-4 border-t border-white/5 space-y-3">
+                <span className="text-xs font-mono text-zinc-400 uppercase">
+                  Section Presentation Options
+                </span>
+                <div className="p-4 rounded-xl bg-zinc-950 border border-white/5 flex items-center justify-between gap-4">
+                  <div>
+                    <span className="text-xs font-medium text-white block">
+                      Projects: Show Card Images
+                    </span>
+                    <span className="text-[11px] text-zinc-400">
+                      Display visual image banners on project cards on the homepage.
+                    </span>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer shrink-0">
+                    <input
+                      type="checkbox"
+                      checked={data.settings?.showProjectImages !== false}
+                      onChange={(e) => {
+                        setData({
+                          ...data,
+                          settings: {
+                            ...data.settings,
+                            showProjectImages: e.target.checked,
+                          },
+                        });
+                      }}
+                      className="sr-only peer"
+                    />
+                    <div className="w-9 h-5 bg-zinc-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-white peer-checked:after:bg-black"></div>
+                  </label>
                 </div>
               </div>
 

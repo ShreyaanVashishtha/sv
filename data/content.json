@@ -1,5 +1,5 @@
 {
-  "version": 1800000000000,
+  "version": 1800000000001,
   "profile": {
     "name": "Shreyaan Vashishtha",
     "handle": "",
@@ -734,6 +734,7 @@
     "cvUrl": "",
     "contactMessage": "Interested in aerospace engineering, Astrix rocketry, submersible systems, or technical collaboration? Reach out directly.",
     "footerNote": "Crafted with precision for sv7.dev. Mechanical & Aerospace Engineering @ HKUST.",
+    "showProjectImages": true,
     "sectionVisibility": {
       "heroMetrics": true,
       "projects": true,

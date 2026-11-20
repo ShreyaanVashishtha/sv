@@ -10,6 +10,7 @@ interface ProjectsSectionProps {
   eyebrow?: string;
   title?: string;
   subtitle?: string;
+  showImages?: boolean;
 }
 
 export function ProjectsSection({
@@ -17,6 +18,7 @@ export function ProjectsSection({
   eyebrow = 'Selected Works',
   title = 'Featured Projects & Systems',
   subtitle,
+  showImages = true,
 }: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
@@ -133,7 +135,7 @@ export function ProjectsSection({
             >
               <div>
                 {/* Project Visual Image Banner */}
-                {project.imageUrl && (
+                {showImages && project.imageUrl && (
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 border-b border-white/5">
                     <img
                       src={project.imageUrl}
@@ -159,7 +161,7 @@ export function ProjectsSection({
                 )}
 
                 <div className="p-6 sm:p-7">
-                  {!project.imageUrl && (
+                  {(!showImages || !project.imageUrl) && (
                     <div className="flex items-start justify-between gap-4 mb-4">
                       <span className="text-xs font-mono text-zinc-300 px-3 py-1 rounded-full bg-zinc-800/80 border border-white/10">
                         {project.category || 'General'}
@@ -269,7 +271,7 @@ export function ProjectsSection({
               <X className="w-5 h-5" />
             </button>
 
-            {activeModalProject.imageUrl && (
+            {showImages && activeModalProject.imageUrl && (
               <div className="relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-zinc-950 mb-6 border border-white/10 shadow-lg">
                 <img
                   src={activeModalProject.imageUrl}
