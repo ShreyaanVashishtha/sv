@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import Link from 'next/link';
+import { copyToClipboard } from '@/lib/clipboard';
 import {
   PhotoItem,
   VideoItem,
@@ -220,11 +221,13 @@ export function PhotographyGallery({
       ? visibleVideos[activeVideoIndex]
       : null;
 
-  const handleCopyLink = (url?: string) => {
+  const handleCopyLink = async (url?: string) => {
     const finalUrl = url || window.location.href;
-    navigator.clipboard.writeText(finalUrl);
-    setCopiedLink(true);
-    setTimeout(() => setCopiedLink(false), 2000);
+    const success = await copyToClipboard(finalUrl);
+    if (success) {
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    }
   };
 
   const hkSixesPhotoIndex = useMemo(() => {

@@ -236,6 +236,14 @@ export default function AdminPage() {
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [autoSaveStatus]);
 
+  // Keep Raw JSON Editor text synced with latest in-memory edits when user opens the tab
+  useEffect(() => {
+    if (activeTab === 'rawjson' && data) {
+      setRawJsonText(JSON.stringify(data, null, 2));
+      setJsonError('');
+    }
+  }, [activeTab]);
+
   const getAuthHeaders = (extra: Record<string, string> = {}) => {
     const headers: Record<string, string> = { ...extra };
     if (typeof window !== 'undefined') {
@@ -1154,8 +1162,11 @@ export default function AdminPage() {
 
   // Section Order reordering
   const handleMoveSection = (index: number, direction: 'up' | 'down') => {
-    if (!data || !data.settings.sectionOrder) return;
-    const newOrder = [...data.settings.sectionOrder];
+    if (!data) return;
+    const currentOrder = (data.settings?.sectionOrder && data.settings.sectionOrder.length > 0)
+      ? data.settings.sectionOrder
+      : ['projects', 'skills', 'experience', 'education', 'terminalCard', 'contact'];
+    const newOrder = [...currentOrder];
     const targetIndex = direction === 'up' ? index - 1 : index + 1;
     if (targetIndex < 0 || targetIndex >= newOrder.length) return;
     const temp = newOrder[index];
@@ -1203,6 +1214,18 @@ export default function AdminPage() {
     setData({ ...data, education: newEducation });
   };
 
+  // Certification reordering
+  const handleMoveCertification = (index: number, direction: 'up' | 'down') => {
+    if (!data || !data.certifications) return;
+    const newCerts = [...data.certifications];
+    const targetIndex = direction === 'up' ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= newCerts.length) return;
+    const temp = newCerts[index];
+    newCerts[index] = newCerts[targetIndex];
+    newCerts[targetIndex] = temp;
+    setData({ ...data, certifications: newCerts });
+  };
+
   const handleExportBackup = () => {
     if (!data) return;
     const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(JSON.stringify(data, null, 2))}`;
@@ -1222,9 +1245,46 @@ export default function AdminPage() {
     reader.onload = (event) => {
       try {
         const parsed = JSON.parse(event.target?.result as string);
-        if (parsed.profile && parsed.projects) {
-          setData(parsed);
-          setRawJsonText(JSON.stringify(parsed, null, 2));
+        if (parsed && typeof parsed === 'object' && parsed.profile && parsed.projects) {
+          const normalized: WebsiteData = {
+            ...parsed,
+            profile: {
+              name: 'Shreyaan Vashishtha',
+              title: 'Mechanical & Aerospace Engineering @ HKUST',
+              email: 'contact@sv7.dev',
+              bio: '',
+              status: { text: 'Available for technical projects', available: true },
+              metrics: [],
+              ...(parsed.profile || {}),
+            },
+            projects: Array.isArray(parsed.projects) ? parsed.projects : [],
+            skills: Array.isArray(parsed.skills) ? parsed.skills : [],
+            experience: Array.isArray(parsed.experience) ? parsed.experience : [],
+            education: Array.isArray(parsed.education) ? parsed.education : [],
+            certifications: Array.isArray(parsed.certifications) ? parsed.certifications : [],
+            photos: Array.isArray(parsed.photos) ? parsed.photos : [],
+            videos: Array.isArray(parsed.videos) ? parsed.videos : [],
+            models: Array.isArray(parsed.models) ? parsed.models : [],
+            socials: Array.isArray(parsed.socials) ? parsed.socials : [],
+            settings: {
+              ...(data?.settings || {}),
+              ...(parsed.settings || {}),
+              showProjectImages: parsed.settings?.showProjectImages !== false,
+              sectionVisibility: {
+                heroMetrics: true,
+                projects: true,
+                skills: true,
+                experience: true,
+                education: true,
+                certifications: true,
+                terminalCard: false,
+                contact: true,
+                ...(parsed.settings?.sectionVisibility || {}),
+              },
+            },
+          };
+          setData(normalized);
+          setRawJsonText(JSON.stringify(normalized, null, 2));
           alert('Backup loaded into editor! Click "Save All Changes" to make it live.');
         } else {
           alert('Invalid JSON structure: missing profile or projects fields.');
@@ -3541,22 +3601,51 @@ export default function AdminPage() {
                     </div>
 
                     <div>
-                      <label className="block text-[10px] font-mono text-zinc-400 uppercase mb-1">
-                        Tags (comma separated)
+                      <label className="block text-[10px] font-mono text-zinc-400 uppercase mb-2">
+                        Technologies &amp; Disciplines Tags
                       </label>
-                      <input
-                        type="text"
-                        value={project.tags ? project.tags.join(', ') : ''}
-                        onChange={(e) => {
-                          const updated = [...data.projects];
-                          updated[index].tags = e.target.value
-                            .split(',')
-                            .map((t) => t.trim())
-                            .filter(Boolean);
-                          setData({ ...data, projects: updated });
-                        }}
-                        className="w-full px-3 py-1.5 rounded-xl bg-zinc-950 border border-white/10 text-xs text-white font-mono"
-                      />
+                      <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-zinc-950 border border-white/10 min-h-[42px]">
+                        {(project.tags || []).map((tag, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 text-xs font-mono text-white"
+                          >
+                            <span>{tag}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const updated = [...data.projects];
+                                updated[index].tags = (project.tags || []).filter((_, i) => i !== tIdx);
+                                setData({ ...data, projects: updated });
+                              }}
+                              className="text-zinc-500 hover:text-rose-400"
+                              title={`Remove ${tag}`}
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                        <input
+                          type="text"
+                          placeholder="Type tag &amp; press Enter..."
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ',') {
+                              e.preventDefault();
+                              const val = (e.currentTarget.value || '').trim().replace(/,/g, '');
+                              if (val && !(project.tags || []).includes(val)) {
+                                const updated = [...data.projects];
+                                updated[index].tags = [...(project.tags || []), val];
+                                setData({ ...data, projects: updated });
+                                e.currentTarget.value = '';
+                              }
+                            }
+                          }}
+                          className="flex-1 min-w-[140px] px-2 py-1 bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none font-mono"
+                        />
+                      </div>
+                      <span className="text-[10px] text-zinc-500 mt-1 block">
+                        Press Enter or comma to add a tag. Click × to remove.
+                      </span>
                     </div>
                   </div>
                 ))}
@@ -3606,9 +3695,15 @@ export default function AdminPage() {
                       />
                       <div className="flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={() => {
-                            const updated = [...data.skills];
-                            updated[catIdx].items.push({ name: 'New Skill', level: 'Proficient' });
+                            const updated = data.skills.map((cat, cIdx) => {
+                              if (cIdx !== catIdx) return cat;
+                              return {
+                                ...cat,
+                                items: [...cat.items, { name: 'New Skill', level: 'Proficient' }],
+                              };
+                            });
                             setData({ ...data, skills: updated });
                           }}
                           className="flex items-center gap-1 text-[11px] bg-zinc-800 hover:bg-zinc-700 text-zinc-200 px-2.5 py-1 rounded-lg border border-white/10"
@@ -3617,9 +3712,9 @@ export default function AdminPage() {
                           <span>Add Skill</span>
                         </button>
                         <button
+                          type="button"
                           onClick={() => {
-                            const updated = [...data.skills];
-                            updated.splice(catIdx, 1);
+                            const updated = data.skills.filter((_, cIdx) => cIdx !== catIdx);
                             setData({ ...data, skills: updated });
                           }}
                           className="p-1 text-zinc-500 hover:text-rose-400"
@@ -3640,8 +3735,15 @@ export default function AdminPage() {
                             type="text"
                             value={skill.name}
                             onChange={(e) => {
-                              const updated = [...data.skills];
-                              updated[catIdx].items[itemIdx].name = e.target.value;
+                              const updated = data.skills.map((cat, cIdx) => {
+                                if (cIdx !== catIdx) return cat;
+                                return {
+                                  ...cat,
+                                  items: cat.items.map((item, iIdx) =>
+                                    iIdx === itemIdx ? { ...item, name: e.target.value } : item
+                                  ),
+                                };
+                              });
                               setData({ ...data, skills: updated });
                             }}
                             className="flex-1 px-2 py-1 bg-transparent text-xs text-white focus:outline-none"
@@ -3651,17 +3753,30 @@ export default function AdminPage() {
                             type="text"
                             value={skill.level || ''}
                             onChange={(e) => {
-                              const updated = [...data.skills];
-                              updated[catIdx].items[itemIdx].level = e.target.value;
+                              const updated = data.skills.map((cat, cIdx) => {
+                                if (cIdx !== catIdx) return cat;
+                                return {
+                                  ...cat,
+                                  items: cat.items.map((item, iIdx) =>
+                                    iIdx === itemIdx ? { ...item, level: e.target.value } : item
+                                  ),
+                                };
+                              });
                               setData({ ...data, skills: updated });
                             }}
                             className="w-28 px-2 py-1 bg-zinc-900 border border-white/5 rounded text-[11px] font-mono text-zinc-400 focus:outline-none"
                             placeholder="Level / Domain"
                           />
                           <button
+                            type="button"
                             onClick={() => {
-                              const updated = [...data.skills];
-                              updated[catIdx].items.splice(itemIdx, 1);
+                              const updated = data.skills.map((cat, cIdx) => {
+                                if (cIdx !== catIdx) return cat;
+                                return {
+                                  ...cat,
+                                  items: cat.items.filter((_, iIdx) => iIdx !== itemIdx),
+                                };
+                              });
                               setData({ ...data, skills: updated });
                             }}
                             className="p-1 text-zinc-500 hover:text-rose-400"
@@ -3813,9 +3928,7 @@ export default function AdminPage() {
                         value={item.highlights ? item.highlights.join('\n') : ''}
                         onChange={(e) => {
                           const updated = [...data.experience];
-                          updated[index].highlights = e.target.value
-                            .split('\n')
-                            .filter(Boolean);
+                          updated[index].highlights = e.target.value.split('\n');
                           setData({ ...data, experience: updated });
                         }}
                         className="w-full px-3 py-1.5 rounded-xl bg-zinc-950 border border-white/10 text-xs text-white font-mono"
@@ -3991,10 +4104,8 @@ export default function AdminPage() {
                         rows={3}
                         value={item.highlights ? item.highlights.join('\n') : ''}
                         onChange={(e) => {
-                          const updated = [...data.education];
-                          updated[index].highlights = e.target.value
-                            .split('\n')
-                            .filter(Boolean);
+                          const updated = [...(data.education || [])];
+                          updated[index].highlights = e.target.value.split('\n');
                           setData({ ...data, education: updated });
                         }}
                         className="w-full px-3 py-1.5 rounded-xl bg-zinc-950 border border-white/10 text-xs text-white font-mono"
@@ -4042,29 +4153,56 @@ export default function AdminPage() {
                     key={cert.id}
                     className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-4"
                   >
-                    <div className="flex items-center justify-between pb-3 border-b border-white/5">
-                      <input
-                        type="text"
-                        value={cert.title}
-                        onChange={(e) => {
-                          const updated = [...data.certifications];
-                          updated[index].title = e.target.value;
-                          setData({ ...data, certifications: updated });
-                        }}
-                        className="font-bold text-base text-white bg-transparent border-b border-transparent hover:border-white/20 focus:outline-none flex-1"
-                      />
-                      <button
-                        onClick={() => {
-                          setData({
-                            ...data,
-                            certifications: data.certifications.filter((c) => c.id !== cert.id),
-                          });
-                        }}
-                        className="p-1.5 text-zinc-400 hover:text-rose-400 rounded hover:bg-white/5 ml-2"
-                        title="Delete Certificate"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                    <div className="flex items-center justify-between pb-3 border-b border-white/5 gap-3">
+                      <div className="flex items-center gap-2 flex-1 min-w-0">
+                        <span className="font-mono text-xs text-zinc-500 px-1.5 py-0.5 rounded bg-white/5 border border-white/5">
+                          #{index + 1}
+                        </span>
+                        <input
+                          type="text"
+                          value={cert.title}
+                          onChange={(e) => {
+                            const updated = [...(data.certifications || [])];
+                            updated[index].title = e.target.value;
+                            setData({ ...data, certifications: updated });
+                          }}
+                          className="font-bold text-base text-white bg-transparent border-b border-transparent hover:border-white/20 focus:outline-none flex-1"
+                        />
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleMoveCertification(index, 'up')}
+                          disabled={index === 0}
+                          className="p-1.5 text-zinc-400 hover:text-white disabled:opacity-30 rounded hover:bg-white/5"
+                          title="Move Up"
+                        >
+                          <MoveUp className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleMoveCertification(index, 'down')}
+                          disabled={index === (data.certifications || []).length - 1}
+                          className="p-1.5 text-zinc-400 hover:text-white disabled:opacity-30 rounded hover:bg-white/5"
+                          title="Move Down"
+                        >
+                          <MoveDown className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setData({
+                              ...data,
+                              certifications: (data.certifications || []).filter((c) => c.id !== cert.id),
+                            });
+                          }}
+                          className="p-1.5 text-zinc-400 hover:text-rose-400 rounded hover:bg-white/5 ml-1"
+                          title="Delete Certificate"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -4076,7 +4214,7 @@ export default function AdminPage() {
                           type="text"
                           value={cert.issuer}
                           onChange={(e) => {
-                            const updated = [...data.certifications];
+                            const updated = [...(data.certifications || [])];
                             updated[index].issuer = e.target.value;
                             setData({ ...data, certifications: updated });
                           }}
@@ -4092,7 +4230,7 @@ export default function AdminPage() {
                           type="text"
                           value={cert.date}
                           onChange={(e) => {
-                            const updated = [...data.certifications];
+                            const updated = [...(data.certifications || [])];
                             updated[index].date = e.target.value;
                             setData({ ...data, certifications: updated });
                           }}
@@ -4108,7 +4246,7 @@ export default function AdminPage() {
                           type="text"
                           value={cert.score || ''}
                           onChange={(e) => {
-                            const updated = [...data.certifications];
+                            const updated = [...(data.certifications || [])];
                             updated[index].score = e.target.value;
                             setData({ ...data, certifications: updated });
                           }}
@@ -4125,7 +4263,7 @@ export default function AdminPage() {
                         type="text"
                         value={cert.details || ''}
                         onChange={(e) => {
-                          const updated = [...data.certifications];
+                          const updated = [...(data.certifications || [])];
                           updated[index].details = e.target.value;
                           setData({ ...data, certifications: updated });
                         }}

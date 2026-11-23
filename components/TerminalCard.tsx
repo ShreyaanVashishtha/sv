@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Terminal, Copy, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { TerminalSettings } from '@/types/content';
+import { copyToClipboard } from '@/lib/clipboard';
 
 interface TerminalCardProps {
   handle: string;
@@ -34,10 +35,12 @@ export function TerminalCard({ handle, terminalSettings }: TerminalCardProps) {
 
   const displayOutput = terminalSettings?.customOutput || defaultOutput;
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(command);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async () => {
+    const success = await copyToClipboard(command);
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (

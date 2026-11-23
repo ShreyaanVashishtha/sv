@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Social, Profile, ContactSettings } from '@/types/content';
+import { copyToClipboard } from '@/lib/clipboard';
 import {
   Mail,
   ArrowUpRight,
@@ -60,10 +61,12 @@ export function ContactSection({
   const displayEmail =
     contactSettings?.publicDisplayEmail || profile.email || 'contact@sv7.dev';
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(displayEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyEmail = async () => {
+    const success = await copyToClipboard(displayEmail);
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const handleFormSubmit = async (e: React.FormEvent) => {

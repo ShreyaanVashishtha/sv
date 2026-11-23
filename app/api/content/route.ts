@@ -72,6 +72,9 @@ export async function POST(request: NextRequest) {
 
     try {
       revalidatePath('/');
+      revalidatePath('/cad');
+      revalidatePath('/photography');
+      revalidatePath('/brand');
     } catch (e) {
       // Ignored in non-SSR contexts
     }

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Profile, Social, HeroSettings, ContactSettings } from '@/types/content';
+import { copyToClipboard } from '@/lib/clipboard';
 import {
   ArrowDown,
   Check,
@@ -36,10 +37,12 @@ export function Hero({
   const hideRawEmail = contactSettings?.hideEmailAddress !== false;
   const displayEmail = contactSettings?.publicDisplayEmail || 'contact@sv7.dev';
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(displayEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyEmail = async () => {
+    const success = await copyToClipboard(displayEmail);
+    if (success) {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const renderSocialIcon = (icon: string) => {

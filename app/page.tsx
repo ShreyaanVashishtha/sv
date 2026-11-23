@@ -47,9 +47,11 @@ export default async function HomePage() {
   };
 
   const defaultOrder = ['projects', 'skills', 'experience', 'education', 'terminalCard', 'contact'];
-  const sectionOrder = (data.settings?.sectionOrder && data.settings.sectionOrder.length > 0)
+  const userOrder = (data.settings?.sectionOrder && data.settings.sectionOrder.length > 0)
     ? data.settings.sectionOrder
     : defaultOrder;
+  const missingSections = defaultOrder.filter((key) => !userOrder.includes(key));
+  const sectionOrder = [...userOrder, ...missingSections];
 
   // Render individual section dynamically based on key
   const renderSection = (key: string) => {

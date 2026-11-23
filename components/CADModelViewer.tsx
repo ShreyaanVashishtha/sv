@@ -433,9 +433,25 @@ export function CADModelViewer({
     // 7. Load or Build 3D Model
     setIsLoading(true);
 
+    const disposeObject = (obj: THREE.Object3D) => {
+      obj.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          mesh.geometry?.dispose();
+          if (Array.isArray(mesh.material)) {
+            mesh.material.forEach((mat) => mat.dispose());
+          } else if (mesh.material) {
+            mesh.material.dispose();
+          }
+        }
+      });
+    };
+
     const loadModel = () => {
       if (currentModelGroup.current) {
         scene.remove(currentModelGroup.current);
+        disposeObject(currentModelGroup.current);
+        currentModelGroup.current = null;
       }
 
       const targetUrl = model.modelUrl || '';
@@ -616,6 +632,11 @@ export function CADModelViewer({
       }
       if (animationFrameId.current) {
         cancelAnimationFrame(animationFrameId.current);
+      }
+      if (currentModelGroup.current && sceneRef.current) {
+        sceneRef.current.remove(currentModelGroup.current);
+        disposeObject(currentModelGroup.current);
+        currentModelGroup.current = null;
       }
       if (rendererRef.current) {
         if (rendererRef.current.domElement && rendererRef.current.domElement.parentNode) {

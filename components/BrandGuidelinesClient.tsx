@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { copyToClipboard as copyHelper } from '@/lib/clipboard';
 import {
   ArrowLeft,
   Check,
@@ -32,9 +33,9 @@ export function BrandGuidelinesClient({
   const [surfaceTheme, setSurfaceTheme] = useState<'dark' | 'light'>('dark');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const copyToClipboard = (text: string, key: string) => {
-    if (typeof navigator !== 'undefined') {
-      navigator.clipboard.writeText(text);
+  const copyToClipboard = async (text: string, key: string) => {
+    const success = await copyHelper(text);
+    if (success) {
       setCopiedKey(key);
       setTimeout(() => setCopiedKey(null), 2500);
     }
