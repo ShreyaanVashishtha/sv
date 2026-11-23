@@ -72,6 +72,11 @@ import {
   Trophy,
   Zap,
   ImageIcon,
+  LayoutDashboard,
+  Activity,
+  ChevronRight,
+  ChevronDown,
+  X,
 } from 'lucide-react';
 
 interface InboxMessage {
@@ -99,6 +104,7 @@ export default function AdminPage() {
   const [hasRegisteredBiometrics, setHasRegisteredBiometrics] = useState(false);
   const [biometricsStatus, setBiometricsStatus] = useState('');
   const [activeTab, setActiveTab] = useState<
+    | 'overview'
     | 'profile'
     | 'navigation'
     | 'headings'
@@ -118,7 +124,10 @@ export default function AdminPage() {
     | 'settings'
     | 'rawjson'
     | 'backup'
-  >('profile');
+  >('overview');
+  const [sidebarFilter, setSidebarFilter] = useState('');
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [syncingPexels, setSyncingPexels] = useState(false);
   const [pexelsSyncStatus, setPexelsSyncStatus] = useState('');
   const [syncingBehold, setSyncingBehold] = useState(false);
@@ -172,6 +181,27 @@ export default function AdminPage() {
     }, 4000);
     return () => clearInterval(interval);
   }, []);
+
+  // Global Keyboard Shortcuts (Cmd+S / Ctrl+S to save, Cmd+K / Ctrl+K to filter navigation)
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 's') {
+        e.preventDefault();
+        if (data) {
+          if (autoSaveTimerRef.current) {
+            clearTimeout(autoSaveTimerRef.current);
+          }
+          handleSave(data, false);
+        }
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [data]);
 
   const getRelativeSavedTime = (date: Date | null) => {
     if (!date) return 'Autosave Active';
@@ -1396,59 +1426,194 @@ export default function AdminPage() {
 
   const unreadCount = messages.filter((m) => !m.read).length;
 
-  const navItems = [
-    { id: 'profile', label: 'Profile & Bio', icon: FileText },
-    { id: 'navigation', label: 'Header & Nav', icon: Compass },
-    { id: 'headings', label: 'Section Headings', icon: Type },
-    { id: 'projects', label: `Projects (${data.projects.length})`, icon: Briefcase },
-    { id: 'skills', label: `Skills (${data.skills.length})`, icon: Layers },
-    { id: 'experience', label: `Experience (${data.experience.length})`, icon: Sparkles },
-    { id: 'education', label: `Education (${data.education?.length || 0})`, icon: GraduationCap },
-    { id: 'certifications', label: `Certifications (${data.certifications?.length || 0})`, icon: Award },
-    { id: 'terminal', label: 'Terminal Widget', icon: Terminal },
-    { id: 'contact', label: 'Contact Settings', icon: MessageSquare },
+  interface NavCategory {
+    title: string;
+    items: {
+      id: typeof activeTab;
+      label: string;
+      icon: any;
+      badge?: string;
+      badgeColor?: 'emerald' | 'zinc' | 'cyan';
+      description?: string;
+    }[];
+  }
+
+  const navCategories: NavCategory[] = [
     {
-      id: 'inbox',
-      label: 'Inquiries Inbox',
-      icon: Inbox,
-      badge: unreadCount > 0 ? `${unreadCount} new` : messages.length > 0 ? `${messages.length}` : undefined,
+      title: 'Mission Control',
+      items: [
+        {
+          id: 'overview',
+          label: 'Dashboard Overview',
+          icon: LayoutDashboard,
+          description: 'Telemetry, rapid toggles & health metrics',
+        },
+      ],
     },
     {
-      id: 'photography',
-      label: `Photography & Motion (${(data.photos?.length || 0) + (data.videos?.length || 0)})`,
-      icon: Camera,
-      badge:
-        (data.photos?.length || 0) + (data.videos?.length || 0)
-          ? `${(data.photos?.length || 0) + (data.videos?.length || 0)}`
-          : undefined,
+      title: 'Content & Works',
+      items: [
+        {
+          id: 'projects',
+          label: `Engineering Projects (${data.projects.length})`,
+          icon: Briefcase,
+          badge: `${data.projects.length}`,
+          description: `${data.projects.length} featured engineering cases`,
+        },
+        {
+          id: 'cad',
+          label: `3D CAD Lab (${data.models?.length || 0})`,
+          icon: Box,
+          badge: data.models?.length ? `${data.models.length}` : undefined,
+          description: 'Interactive Three.js assemblies',
+        },
+        {
+          id: 'photography',
+          label: `Photography & Reels (${(data.photos?.length || 0) + (data.videos?.length || 0)})`,
+          icon: Camera,
+          badge:
+            (data.photos?.length || 0) + (data.videos?.length || 0)
+              ? `${(data.photos?.length || 0) + (data.videos?.length || 0)}`
+              : undefined,
+          description: 'Visual media & motion clips',
+        },
+        {
+          id: 'skills',
+          label: `Skills Matrix (${data.skills.length})`,
+          icon: Layers,
+          badge: `${data.skills.length}`,
+        },
+        {
+          id: 'experience',
+          label: `Experience & Roles (${data.experience.length})`,
+          icon: Sparkles,
+          badge: `${data.experience.length}`,
+        },
+        {
+          id: 'education',
+          label: `Education (${data.education?.length || 0})`,
+          icon: GraduationCap,
+          badge: data.education?.length ? `${data.education.length}` : undefined,
+        },
+        {
+          id: 'certifications',
+          label: `Certifications (${data.certifications?.length || 0})`,
+          icon: Award,
+          badge: data.certifications?.length ? `${data.certifications.length}` : undefined,
+        },
+      ],
     },
     {
-      id: 'cad',
-      label: `3D CAD Models (${data.models?.length || 0})`,
-      icon: Box,
-      badge: data.models?.length ? `${data.models.length}` : undefined,
+      title: 'Structure & Flow',
+      items: [
+        {
+          id: 'flow',
+          label: 'Section Flow & Toggles',
+          icon: Eye,
+          description: 'Visibility & ordering of page blocks',
+        },
+        {
+          id: 'headings',
+          label: 'Section Headings',
+          icon: Type,
+        },
+        {
+          id: 'navigation',
+          label: 'Header & Brand Nav',
+          icon: Compass,
+        },
+        {
+          id: 'footer',
+          label: 'Footer & Links',
+          icon: Sliders,
+        },
+      ],
     },
-    { id: 'flow', label: 'Section Flow & Toggles', icon: Eye },
-    { id: 'socials', label: 'Social Channels', icon: Share2 },
-    { id: 'footer', label: 'Footer & Links', icon: Sliders },
-    { id: 'settings', label: 'Site Settings', icon: Settings },
-    { id: 'rawjson', label: 'Raw JSON Editor', icon: Code },
-    { id: 'backup', label: 'Backup & Restore', icon: Download },
+    {
+      title: 'Communications',
+      items: [
+        {
+          id: 'inbox',
+          label: 'Inquiries Inbox',
+          icon: Inbox,
+          badge: unreadCount > 0 ? `${unreadCount} new` : messages.length > 0 ? `${messages.length}` : undefined,
+          badgeColor: unreadCount > 0 ? 'emerald' : 'zinc',
+        },
+        {
+          id: 'contact',
+          label: 'Contact Settings',
+          icon: MessageSquare,
+        },
+        {
+          id: 'socials',
+          label: 'Social Channels',
+          icon: Share2,
+        },
+        {
+          id: 'terminal',
+          label: 'Terminal Widget',
+          icon: Terminal,
+        },
+      ],
+    },
+    {
+      title: 'System & Security',
+      items: [
+        {
+          id: 'profile',
+          label: 'Profile & Bio',
+          icon: FileText,
+        },
+        {
+          id: 'settings',
+          label: 'Site Settings & SEO',
+          icon: Settings,
+        },
+        {
+          id: 'rawjson',
+          label: 'Raw JSON Editor',
+          icon: Code,
+        },
+        {
+          id: 'backup',
+          label: 'Backup & Restore',
+          icon: Download,
+        },
+      ],
+    },
   ];
+
+  const query = sidebarFilter.trim().toLowerCase();
+  const filteredCategories = navCategories
+    .map((cat) => ({
+      ...cat,
+      items: cat.items.filter(
+        (item) =>
+          !query ||
+          item.label.toLowerCase().includes(query) ||
+          item.id.toLowerCase().includes(query) ||
+          (item.description && item.description.toLowerCase().includes(query))
+      ),
+    }))
+    .filter((cat) => cat.items.length > 0);
+
+  const allNavItems = navCategories.flatMap((c) => c.items);
+  const currentActiveItem = allNavItems.find((i) => i.id === activeTab) || allNavItems[0];
+  const CurrentActiveIcon = currentActiveItem.icon;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col selection:bg-white selection:text-black">
       {/* Top Header Bar */}
-      <header className="glass-nav sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between">
+      <header className="glass-nav sticky top-0 z-40 px-4 sm:px-6 py-3 flex items-center justify-between border-b border-white/5">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-white text-black font-mono font-bold text-xs flex items-center justify-center">
+          <div className="w-8 h-8 rounded-xl bg-white text-black font-mono font-bold text-xs flex items-center justify-center shadow-sm">
             sv7
           </div>
           <div>
-            <h1 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
-              SV7 Admin Dashboard
-              <span className="text-[10px] font-mono text-zinc-400 bg-zinc-800 px-2 py-0.5 rounded-full">
-                Full CMS
+            <div className="flex items-center gap-2">
+              <h1 className="text-sm font-bold tracking-tight text-white">SV7 Admin</h1>
+              <span className="text-[10px] font-mono text-zinc-400 bg-zinc-800/80 px-2 py-0.5 rounded-full border border-white/5">
+                v{data.version || 1}
               </span>
               {isDatabaseConnected ? (
                 <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
@@ -1461,11 +1626,11 @@ export default function AdminPage() {
                   File Storage
                 </span>
               )}
-            </h1>
+            </div>
           </div>
         </div>
 
-        {/* Autosave Status Indicator */}
+        {/* Center: Autosave Status Indicator */}
         <div className="flex items-center gap-2.5">
           <button
             type="button"
@@ -1551,11 +1716,12 @@ export default function AdminPage() {
           )}
         </div>
 
-        <div className="flex items-center gap-2.5">
+        {/* Right Header Actions */}
+        <div className="flex items-center gap-2">
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition-all bg-zinc-900/60"
+            className="hidden sm:flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white px-3 py-1.5 rounded-xl border border-white/10 hover:border-white/20 transition-all bg-zinc-900/60"
           >
             <span>Preview Live</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -1569,26 +1735,29 @@ export default function AdminPage() {
               handleSave(data || undefined, false);
             }}
             disabled={loading}
-            className="flex items-center gap-1.5 text-xs font-semibold bg-white text-black px-4 py-1.5 rounded-lg hover:bg-zinc-200 transition-all shadow-sm disabled:opacity-50"
-            title="Force immediate save"
+            className="flex items-center gap-1.5 text-xs font-semibold bg-white text-black px-3.5 py-1.5 rounded-xl hover:bg-zinc-200 transition-all shadow-sm disabled:opacity-50"
+            title="Force immediate save (⌘S)"
           >
             {autoSaveStatus === 'saving' || loading ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             ) : (
               <Save className="w-3.5 h-3.5" />
             )}
-            <span>
+            <span className="hidden sm:inline">
               {loading || autoSaveStatus === 'saving'
                 ? 'Saving...'
                 : autoSaveStatus === 'unsaved'
                 ? 'Save Now'
-                : 'Save All Changes'}
+                : 'Save Changes'}
             </span>
+            <kbd className="hidden lg:inline-block text-[10px] font-mono px-1.5 py-0.5 bg-black/10 rounded font-normal text-zinc-700">
+              ⌘S
+            </kbd>
           </button>
 
           <button
             onClick={handleLogout}
-            className="p-1.5 text-zinc-400 hover:text-rose-400 rounded-lg hover:bg-white/5 transition-colors"
+            className="p-1.5 text-zinc-400 hover:text-rose-400 rounded-xl hover:bg-white/5 transition-colors"
             title="Sign Out"
           >
             <LogOut className="w-4 h-4" />
@@ -1596,47 +1765,644 @@ export default function AdminPage() {
         </div>
       </header>
 
-      {/* Main Workspace Layout */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-6 py-8 flex flex-col md:flex-row gap-8">
-        {/* Navigation Sidebar Tabs */}
-        <aside className="w-full md:w-64 shrink-0 space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={() => setActiveTab(item.id as any)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all text-left ${
-                  active
-                    ? 'bg-white text-black shadow-sm font-semibold'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5'
-                }`}
-              >
-                <div className="flex items-center gap-2.5 truncate">
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{item.label}</span>
+      {/* Mobile Sticky Navigation Switcher */}
+      <div className="md:hidden sticky top-[57px] z-30 px-4 py-2.5 bg-zinc-950/90 backdrop-blur-md border-b border-white/5 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setMobileNavOpen(!mobileNavOpen)}
+          className="flex items-center gap-2 text-xs font-medium text-white px-3 py-1.5 rounded-xl bg-zinc-900 border border-white/10 w-full justify-between"
+        >
+          <div className="flex items-center gap-2 truncate">
+            <CurrentActiveIcon className="w-4 h-4 text-cyan-400 shrink-0" />
+            <span className="truncate">{currentActiveItem.label}</span>
+          </div>
+          <div className="flex items-center gap-1.5 text-zinc-400 text-[11px] shrink-0 font-mono">
+            <span>Change</span>
+            <ChevronDown className={`w-3.5 h-3.5 transition-transform ${mobileNavOpen ? 'rotate-180' : ''}`} />
+          </div>
+        </button>
+      </div>
+
+      {/* Mobile Drawer Dropdown Popover */}
+      {mobileNavOpen && (
+        <div className="md:hidden fixed inset-x-0 top-[105px] bottom-0 z-30 bg-black/80 backdrop-blur-md p-4 overflow-y-auto space-y-4">
+          <div className="p-4 rounded-2xl bg-zinc-950 border border-white/10 space-y-3">
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+              <input
+                type="text"
+                value={sidebarFilter}
+                onChange={(e) => setSidebarFilter(e.target.value)}
+                placeholder="Filter sections..."
+                className="w-full bg-zinc-900/80 border border-white/10 rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-cyan-500/50"
+              />
+            </div>
+
+            <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+              {filteredCategories.map((category) => (
+                <div key={category.title} className="space-y-1">
+                  <div className="text-[10px] uppercase tracking-wider font-mono font-semibold text-zinc-500 px-2 py-1">
+                    {category.title}
+                  </div>
+                  {category.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = activeTab === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(item.id);
+                          setMobileNavOpen(false);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all text-left ${
+                          active
+                            ? 'bg-white text-black font-semibold'
+                            : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2.5 truncate">
+                          <Icon className="w-4 h-4 shrink-0" />
+                          <span className="truncate">{item.label}</span>
+                        </div>
+                        {item.badge && (
+                          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">
+                            {item.badge}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
                 </div>
-                {item.badge && (
-                  <span
-                    className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold shrink-0 ${
-                      active
-                        ? 'bg-black text-white'
-                        : item.badge.includes('new')
-                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-                        : 'bg-zinc-800 text-zinc-400'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                )}
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(false)}
+              className="w-full py-2 rounded-xl bg-zinc-900 text-xs text-zinc-400 hover:text-white border border-white/5"
+            >
+              Close Menu
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Main Workspace Layout */}
+      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col md:flex-row gap-6 lg:gap-8">
+        {/* Navigation Sidebar Tabs (Desktop) */}
+        <aside className="hidden md:block w-64 shrink-0 space-y-4">
+          {/* Quick Filter Search Bar */}
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" />
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={sidebarFilter}
+              onChange={(e) => setSidebarFilter(e.target.value)}
+              placeholder="Filter sections... (⌘K)"
+              className="w-full bg-zinc-900/60 border border-white/10 rounded-xl pl-8 pr-7 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition-all font-mono"
+            />
+            {sidebarFilter ? (
+              <button
+                type="button"
+                onClick={() => setSidebarFilter('')}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white"
+              >
+                <X className="w-3.5 h-3.5" />
               </button>
-            );
-          })}
+            ) : (
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-mono text-zinc-600 border border-white/5 px-1 rounded">
+                ⌘K
+              </span>
+            )}
+          </div>
+
+          {/* Categorized Navigation Groupings */}
+          <div className="space-y-4">
+            {filteredCategories.length === 0 ? (
+              <div className="p-4 rounded-2xl bg-zinc-900/30 border border-white/5 text-center space-y-2">
+                <p className="text-xs text-zinc-500">No matching sections.</p>
+                <button
+                  type="button"
+                  onClick={() => setSidebarFilter('')}
+                  className="text-xs text-cyan-400 hover:underline font-mono"
+                >
+                  Clear filter
+                </button>
+              </div>
+            ) : (
+              filteredCategories.map((category) => (
+                <div key={category.title} className="space-y-1">
+                  <div className="text-[10px] uppercase tracking-wider font-mono font-semibold text-zinc-500 px-2.5 py-1">
+                    {category.title}
+                  </div>
+                  <div className="space-y-0.5">
+                    {category.items.map((item) => {
+                      const Icon = item.icon;
+                      const active = activeTab === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveTab(item.id);
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                          }}
+                          className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all text-left group ${
+                            active
+                              ? 'bg-white text-black shadow-sm font-semibold'
+                              : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 truncate">
+                            <Icon
+                              className={`w-4 h-4 shrink-0 transition-colors ${
+                                active
+                                  ? 'text-black'
+                                  : 'text-zinc-500 group-hover:text-zinc-300'
+                              }`}
+                            />
+                            <span className="truncate">{item.label}</span>
+                          </div>
+                          {item.badge && (
+                            <span
+                              className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold shrink-0 ${
+                                active
+                                  ? 'bg-black text-white'
+                                  : item.badgeColor === 'emerald'
+                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                  : 'bg-zinc-800 text-zinc-400'
+                              }`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
         </aside>
 
         {/* Content Editor Panel */}
         <main className="flex-1 min-w-0">
+          {/* TAB: MISSION CONTROL OVERVIEW */}
+          {activeTab === 'overview' && (
+            <div className="space-y-8 animate-fadeIn">
+              {/* Executive Welcome & Health Banner */}
+              <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-zinc-900/90 via-zinc-900/50 to-zinc-950 border border-white/10 shadow-2xl backdrop-blur-xl">
+                <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                  <div className="space-y-2 max-w-2xl">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-zinc-300">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      <span>SV7 System Online</span>
+                      <span className="text-zinc-600">&bull;</span>
+                      <span className="text-zinc-400">Content Version #{data.version || 1}</span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                      Mission Control & Overview
+                    </h2>
+                    <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                      Welcome back, Shreyaan. All portfolio systems, 3D CAD models, visual media, and dynamic routes are synchronized and serving live from this unified CMS.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+                    <Link
+                      href="/"
+                      target="_blank"
+                      className="flex items-center gap-2 text-xs font-medium px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 hover:border-white/20 transition-all shadow-sm"
+                    >
+                      <Globe className="w-4 h-4 text-cyan-400" />
+                      <span>Open sv7.dev</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                    </Link>
+                    <button
+                      onClick={() => handleSave(data, false)}
+                      disabled={loading}
+                      className="flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-xl bg-white text-black hover:bg-zinc-200 transition-all shadow-md"
+                    >
+                      <Save className="w-4 h-4" />
+                      <span>Sync All Changes</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Background ambient decorative grid glow */}
+                <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none" />
+                <div className="absolute right-40 -top-20 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+              </div>
+
+              {/* 4 Interactive KPI Metric Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {/* Projects KPI */}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('projects')}
+                  className="group text-left p-5 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/80 border border-white/10 hover:border-white/20 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+                      <Briefcase className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300 flex items-center gap-1 transition-colors">
+                      Manage <ChevronRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                  <div className="text-2xl font-bold text-white tracking-tight">
+                    {data.projects.length}
+                  </div>
+                  <div className="text-xs font-medium text-zinc-300 mt-0.5">Projects</div>
+                  <div className="text-[11px] text-zinc-500 mt-2 font-mono flex items-center gap-2">
+                    <span>{data.projects.filter((p) => p.featured).length} Featured</span>
+                    <span>&bull;</span>
+                    <span className={data.settings?.showProjectImages !== false ? 'text-emerald-400' : 'text-zinc-400'}>
+                      Images {data.settings?.showProjectImages !== false ? 'ON' : 'OFF'}
+                    </span>
+                  </div>
+                </button>
+
+                {/* 3D CAD Lab KPI */}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('cad')}
+                  className="group text-left p-5 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/80 border border-white/10 hover:border-white/20 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-400 group-hover:scale-110 transition-transform">
+                      <Box className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300 flex items-center gap-1 transition-colors">
+                      Manage <ChevronRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                  <div className="text-2xl font-bold text-white tracking-tight">
+                    {data.models?.length || 0}
+                  </div>
+                  <div className="text-xs font-medium text-zinc-300 mt-0.5">3D CAD Assemblies</div>
+                  <div className="text-[11px] text-zinc-500 mt-2 font-mono flex items-center gap-2">
+                    <span>{(data.models || []).filter((m) => m.featured).length} Featured</span>
+                    <span>&bull;</span>
+                    <span className="text-violet-400">WebGL Interactive</span>
+                  </div>
+                </button>
+
+                {/* Photography & Cinema KPI */}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('photography')}
+                  className="group text-left p-5 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/80 border border-white/10 hover:border-white/20 transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5"
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                      <Camera className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300 flex items-center gap-1 transition-colors">
+                      Manage <ChevronRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                  <div className="text-2xl font-bold text-white tracking-tight">
+                    {(data.photos?.length || 0) + (data.videos?.length || 0)}
+                  </div>
+                  <div className="text-xs font-medium text-zinc-300 mt-0.5">Visual Media Assets</div>
+                  <div className="text-[11px] text-zinc-500 mt-2 font-mono flex items-center gap-2">
+                    <span>{data.photos?.length || 0} Photos</span>
+                    <span>&bull;</span>
+                    <span>{data.videos?.length || 0} Motion Reels</span>
+                  </div>
+                </button>
+
+                {/* Inquiries & Messages KPI */}
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('inbox')}
+                  className={`group text-left p-5 rounded-2xl bg-zinc-900/40 hover:bg-zinc-900/80 border transition-all shadow-sm hover:shadow-lg hover:-translate-y-0.5 ${
+                    unreadCount > 0
+                      ? 'border-emerald-500/40 ring-1 ring-emerald-500/20'
+                      : 'border-white/10 hover:border-white/20'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform ${
+                      unreadCount > 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
+                    }`}>
+                      <Inbox className="w-4 h-4" />
+                    </div>
+                    {unreadCount > 0 ? (
+                      <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 animate-pulse">
+                        {unreadCount} NEW
+                      </span>
+                    ) : (
+                      <span className="text-[10px] font-mono text-zinc-500 group-hover:text-zinc-300 flex items-center gap-1 transition-colors">
+                        Inbox <ChevronRight className="w-3 h-3" />
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-2xl font-bold text-white tracking-tight">
+                    {messages.length}
+                  </div>
+                  <div className="text-xs font-medium text-zinc-300 mt-0.5">Contact Inquiries</div>
+                  <div className="text-[11px] text-zinc-500 mt-2 font-mono">
+                    {unreadCount > 0 ? `${unreadCount} unread submission(s)` : 'All inquiries up to date'}
+                  </div>
+                </button>
+              </div>
+
+              {/* Quick Controls & Switches Station */}
+              <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-5">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-white/5">
+                  <div>
+                    <h3 className="text-base font-bold text-white flex items-center gap-2">
+                      <Sliders className="w-4 h-4 text-cyan-400" />
+                      Executive Quick Switches
+                    </h3>
+                    <p className="text-xs text-zinc-400 mt-0.5">
+                      Instant toggles that modify high-visibility homepage features in real-time.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('flow')}
+                    className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-mono transition-colors"
+                  >
+                    Section Flow Editor &rarr;
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {/* Switch 1: Homepage Project Images */}
+                  <div className="p-4 rounded-2xl bg-zinc-950/60 border border-white/5 flex flex-col justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                          <ImageIcon className="w-3.5 h-3.5 text-cyan-400" />
+                          Homepage Project Images
+                        </span>
+                        <span
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                            data.settings?.showProjectImages !== false
+                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                              : 'bg-zinc-800 text-zinc-400'
+                          }`}
+                        >
+                          {data.settings?.showProjectImages !== false ? 'Visible' : 'Hidden'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400 leading-snug">
+                        When toggled off, project cards render with pure minimalist engineering typography and clean metric badges.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const current = data.settings?.showProjectImages !== false;
+                        setData({
+                          ...data,
+                          settings: {
+                            ...data.settings,
+                            showProjectImages: !current,
+                          },
+                        });
+                      }}
+                      className={`w-full py-2 px-3 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 ${
+                        data.settings?.showProjectImages !== false
+                          ? 'bg-rose-500/10 text-rose-300 border border-rose-500/20 hover:bg-rose-500/20'
+                          : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20'
+                      }`}
+                    >
+                      {data.settings?.showProjectImages !== false ? (
+                        <>
+                          <EyeOff className="w-3.5 h-3.5" />
+                          <span>Hide Project Images</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Show Project Images</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Switch 2: Interactive Terminal Widget */}
+                  <div className="p-4 rounded-2xl bg-zinc-950/60 border border-white/5 flex flex-col justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                          <Terminal className="w-3.5 h-3.5 text-emerald-400" />
+                          Interactive Terminal
+                        </span>
+                        <span
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                            data.settings?.sectionVisibility?.terminalCard !== false
+                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                              : 'bg-zinc-800 text-zinc-400'
+                          }`}
+                        >
+                          {data.settings?.sectionVisibility?.terminalCard !== false ? 'Active' : 'Disabled'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400 leading-snug">
+                        Enables the Unix-like interactive terminal widget allowing visitors to run commands and explore your portfolio.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const current = data.settings?.sectionVisibility?.terminalCard !== false;
+                        setData({
+                          ...data,
+                          settings: {
+                            ...data.settings,
+                            sectionVisibility: {
+                              ...(data.settings?.sectionVisibility || {
+                                heroMetrics: true,
+                                projects: true,
+                                skills: true,
+                                experience: true,
+                                education: true,
+                                certifications: true,
+                                terminalCard: true,
+                                contact: true,
+                              }),
+                              terminalCard: !current,
+                            },
+                          },
+                        });
+                      }}
+                      className={`w-full py-2 px-3 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 ${
+                        data.settings?.sectionVisibility?.terminalCard !== false
+                          ? 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border border-white/5'
+                          : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20'
+                      }`}
+                    >
+                      {data.settings?.sectionVisibility?.terminalCard !== false ? (
+                        <>
+                          <EyeOff className="w-3.5 h-3.5" />
+                          <span>Disable Terminal</span>
+                        </>
+                      ) : (
+                        <>
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Enable Terminal</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Switch 3: Autosave Continuous Engine */}
+                  <div className="p-4 rounded-2xl bg-zinc-950/60 border border-white/5 flex flex-col justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-white flex items-center gap-1.5">
+                          <Activity className="w-3.5 h-3.5 text-amber-400" />
+                          Continuous Autosave
+                        </span>
+                        <span
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-full ${
+                            autoSaveEnabled
+                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                              : 'bg-zinc-800 text-zinc-400'
+                          }`}
+                        >
+                          {autoSaveEnabled ? 'Active' : 'Paused'}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-zinc-400 leading-snug">
+                        Continuous 1.5s background synchronization straight to Redis cloud database.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const next = !autoSaveEnabled;
+                        setAutoSaveEnabled(next);
+                        if (typeof window !== 'undefined') {
+                          localStorage.setItem('sv7_admin_autosave', String(next));
+                        }
+                      }}
+                      className={`w-full py-2 px-3 rounded-xl text-xs font-medium transition-all flex items-center justify-center gap-2 ${
+                        autoSaveEnabled
+                          ? 'bg-zinc-800 text-zinc-300 hover:bg-zinc-700 border border-white/5'
+                          : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/20'
+                      }`}
+                    >
+                      {autoSaveEnabled ? 'Pause Autosave' : 'Resume Autosave'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Recent Inquiries Preview Section */}
+              <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-white/5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-bold text-white">Recent Inquiries Inbox</h3>
+                      <p className="text-xs text-zinc-400">
+                        {messages.length === 0
+                          ? 'No messages received yet.'
+                          : `${messages.length} message(s) stored in database.`}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('inbox')}
+                    className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-mono transition-colors"
+                  >
+                    Open Full Inbox ({messages.length}) &rarr;
+                  </button>
+                </div>
+
+                {messages.length === 0 ? (
+                  <div className="text-center py-8 text-zinc-500 text-xs">
+                    No pending inquiries. Submissions from the contact form will appear here and trigger email alerts.
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    {messages.slice(0, 3).map((msg) => (
+                      <div
+                        key={msg.id}
+                        onClick={() => {
+                          setSelectedMessage(msg);
+                          setActiveTab('inbox');
+                        }}
+                        className="p-3.5 rounded-2xl bg-zinc-950/60 border border-white/5 hover:border-white/20 transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 group"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div
+                            className={`w-2 h-2 rounded-full shrink-0 ${
+                              !msg.read ? 'bg-emerald-400' : 'bg-zinc-700'
+                            }`}
+                          />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <span className="text-xs font-semibold text-white truncate">{msg.name}</span>
+                              <span className="text-[11px] text-zinc-500 truncate">&lt;{msg.email}&gt;</span>
+                            </div>
+                            <p className="text-xs text-zinc-400 truncate mt-0.5 max-w-md">
+                              {msg.message}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto text-xs text-zinc-500 font-mono">
+                          <span>{msg.createdAt ? new Date(msg.createdAt).toLocaleDateString() : 'Recent'}</span>
+                          <span className="text-zinc-400 group-hover:text-white transition-colors">View &rarr;</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Section Directory & Quick Jump Matrix */}
+              <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-4">
+                <div>
+                  <h3 className="text-sm font-bold text-white">Full CMS Directory</h3>
+                  <p className="text-xs text-zinc-400 mt-0.5">Jump directly to any administrative configuration panel.</p>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                  {allNavItems
+                    .filter((item) => item.id !== 'overview')
+                    .map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setActiveTab(item.id)}
+                          className="p-3.5 rounded-2xl bg-zinc-950/60 hover:bg-zinc-950 border border-white/5 hover:border-white/20 transition-all text-left flex items-center justify-between group"
+                        >
+                          <div className="flex items-center gap-2.5 truncate">
+                            <div className="w-7 h-7 rounded-lg bg-white/5 group-hover:bg-white/10 flex items-center justify-center text-zinc-300 group-hover:text-white transition-colors shrink-0">
+                              <Icon className="w-3.5 h-3.5" />
+                            </div>
+                            <span className="text-xs font-medium text-zinc-300 group-hover:text-white truncate">
+                              {item.label}
+                            </span>
+                          </div>
+                          {item.badge && (
+                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-400 shrink-0">
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* TAB: PROFILE & BIO */}
           {activeTab === 'profile' && (
             <div className="space-y-6">
