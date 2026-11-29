@@ -1,21 +1,21 @@
 {
-  "version": 1800000000001,
+  "version": 1800000000005,
   "profile": {
     "name": "Shreyaan Vashishtha",
     "handle": "",
     "title": "BEng Mechanical Engineering @ HKUST | Astrix Team Member | Peer Mentor",
-    "tagline": "Mechanical Engineering undergraduate at HKUST with a strong foundation in mechanical design, rapid prototyping, and physics-based problem solving. Currently engineering Project Aquanaut (underwater submersible) and previously Astrix Rocketry Aerodynamics & Descent Control.",
+    "tagline": "Mechanical Engineering undergraduate at HKUST with a strong foundation in mechanical design, rapid prototyping, and physics-based problem solving. Currently engineering Project Aquanaut & CanSat at Astrix Space Exploration.",
     "avatar": "https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?w=600&auto=format&fit=crop&q=80",
     "status": {
       "available": true,
-      "text": "BEng Mechanical Engineering @ HKUST • Astrix Project Aquanaut"
+      "text": "BEng Mechanical Engineering @ HKUST • Astrix Aquanaut & CanSat"
     },
-    "location": "Hong Kong",
+    "location": "Hong Kong SAR",
     "email": "contact@sv7.dev",
     "bio": [
       "Mechanical Engineering undergraduate at HKUST with a strong foundation in mechanical design, rapid prototyping, and physics-based problem solving.",
-      "Currently an engineer on the Astrix team working on Project Aquanaut, focusing on 3D CAD modeling and structural hull design for a custom underwater submersible.",
-      "Previously contributed to aerodynamic packaging and recovery systems for the Descent & Payload rocketry team, as well as UAV airframe R&D prototyping at ZeroDrag."
+      "Currently an engineer on the Astrix team working on Project Aquanaut (focusing on 3D CAD modeling and structural hull design for a custom underwater submersible) and CanSat mechanical design.",
+      "Previously contributed to aerodynamic packaging and recovery systems for the Descent & Payload team at Astrix, as well as UAV airframe R&D and 3D-printed prototyping at ZeroDrag."
     ],
     "metrics": [
       {
@@ -23,8 +23,8 @@
         "value": "HKUST B.Eng"
       },
       {
-        "label": "Astrix Space Exploration",
-        "value": "Project Aquanaut"
+        "label": "Astrix Exploration",
+        "value": "Aquanaut & CanSat"
       },
       {
         "label": "Flight Recovery",
@@ -58,7 +58,7 @@
       "id": "proj-aquanaut",
       "title": "Project Aquanaut — Autonomous Underwater Vehicle",
       "category": "Marine Robotics & CAD",
-      "description": "Structural hull architecture, multi-quadrant additive manufacturing, and watertight electronics enclosure for an autonomous, GPS-navigated semi-submersible vehicle.",
+      "description": "Structural hull architecture, 12-section additive manufacturing, and watertight electronics enclosure for an autonomous, GPS-navigated semi-submersible vehicle.",
       "longDescription": "• Engineered the structural hull architecture for an autonomous, GPS-navigated semi-submersible vehicle using Autodesk Fusion 360 and SolidWorks, selecting a rectangular shell design to maximize roll stability and optimize the rotational moment arm for the thruster configuration.\n\n• Subdivided the primary external shell into 12 distinct sections for optimized additive manufacturing, prototyping the multi-quadrant enclosure using PETG filament to evaluate structural tolerances prior to final integration.\n\n• Designed a cost-effective, accessible core watertight enclosure to safely house the PCB, embedded firmware, and battery, ensuring environmental sealing against water ingress while maintaining accessibility for on-deck debugging.\n\n• Co-led cross-functional team structuring for an 8-member engineering project at Astrix, working to accelerate the transition from conceptual ideas to a deployable prototype.",
       "featured": true,
       "tags": [
@@ -73,6 +73,26 @@
       "demoUrl": "https://www.linkedin.com/in/shreyaanv/",
       "githubUrl": "https://github.com/ShreyaanVashishtha",
       "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&auto=format&fit=crop&q=80"
+    },
+    {
+      "id": "proj-light-tracking",
+      "title": "Autonomous Light-Tracking Vehicle",
+      "category": "Robotics & Embedded Systems",
+      "description": "Light-tracking autonomous robot car featuring Arduino UNO, LDR optical sensors, and L293D dual H-bridge motor driver with hardware-calibrated steering.",
+      "longDescription": "• Built and wired an autonomous light-tracking robot vehicle using an Arduino UNO, photoresistor (LDR) light sensors, and an L293D motor driver IC to automatically track and steer toward directional ambient light sources.\n\n• Calibrated optical sensor sensitivity thresholds and reference voltages using a digital multimeter to eliminate noise and prevent erratic steering oscillations.\n\n• Implemented DIP switch configuration for fine-tuning base differential motor speeds and turn responsiveness across varying floor surfaces.\n\n• Collaborated with project peer (Jean) at HKUST, validating circuit reliability, power distribution, and obstacle navigation.",
+      "featured": true,
+      "tags": [
+        "Arduino UNO",
+        "LDR Sensors",
+        "L293D Motor Driver",
+        "Circuit Calibration",
+        "Robotics",
+        "HKUST",
+        "Rapid Prototyping"
+      ],
+      "demoUrl": "https://www.linkedin.com/in/shreyaanv/",
+      "githubUrl": "https://github.com/ShreyaanVashishtha",
+      "imageUrl": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&auto=format&fit=crop&q=80"
     },
     {
       "id": "proj-flight-recovery",
@@ -97,35 +117,37 @@
     {
       "id": "proj-zerodrag",
       "title": "ZeroDrag — UAV Drone Frame Design & Rapid Prototyping",
-      "category": "Robotics & UAVs",
-      "description": "Precision CAD modeling, 3D printing, and rapid prototype testing of UAV drone frames and related aerodynamic components during R&D engineering internship.",
-      "longDescription": "• Designed and optimized UAV drone frames and related aerodynamic components using CAD (Autodesk Fusion 360) at ZeroDrag in Noida, India.\n\n• Developed and bench-tested 3D-printed prototypes through rapid iteration, converting design concepts into functional hardware.\n\n• Identified design issues, vibration profiles, and stress points to refine structural components based on real-world flight test results.\n\n• Gained hands-on experience across the entire product development cycle: CAD modeling, rapid prototyping, structural iteration, and flight testing.",
+      "category": "UAV Systems & Hardware R&D",
+      "description": "CAD airframe modeling, 3D printing rapid prototyping, and empirical field testing for high-performance UAV drone platforms.",
+      "longDescription": "• Designed and optimized multi-rotor UAV drone frames and mechanical mounting brackets using CAD software (SolidWorks & Fusion 360).\n\n• Rapidly iterated functional scale prototypes using 3D printing, evaluating structural stiffness, weight distribution, and motor thrust-to-weight margins.\n\n• Subjected physical prototypes to rigorous flight testing to detect vibration harmonic modes, stress fractures, and thermal dissipation around electronic speed controllers (ESCs).\n\n• Bridged digital CAD concepts into rugged, production-ready flight components through iterative feedback cycles in a fast-paced hardware engineering environment.",
       "featured": true,
       "tags": [
-        "Autodesk Fusion 360",
-        "UAV Development",
+        "SolidWorks",
+        "UAV Design",
+        "Drone Frames",
         "3D Printing",
         "Rapid Prototyping",
-        "Drone Frames",
+        "Hardware Testing",
         "ZeroDrag"
       ],
       "demoUrl": "https://www.linkedin.com/in/shreyaanv/",
       "githubUrl": "https://github.com/ShreyaanVashishtha",
-      "imageUrl": "https://images.unsplash.com/photo-1508614589041-895b88991e3e?w=800&auto=format&fit=crop&q=80"
+      "imageUrl": "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=800&auto=format&fit=crop&q=80"
     },
     {
       "id": "proj-cad-assemblies",
       "title": "High-Tolerance CAD & Precision Mechanisms",
-      "category": "CAD & Design",
-      "description": "Multi-body assemblies with GD&T tolerances, interactive WebGL 3D visualizations, and rapid additive prototyping in SolidWorks and Fusion 360.",
-      "longDescription": "• Engineered multi-body assemblies with GD&T tolerances, rapid prototyping via FDM/SLA 3D printing, and structural stress validation.\n\n• Integrated with interactive browser-based Three.js WebGL inspection engine allowing real-time orbit, wireframe topology inspection, and engineering orthographic view snapping.\n\n• Features aerospace avionics modules, supersonic fin cans, dual-axis sensor gimbals, and structural chassis designs.",
+      "category": "Mechanical Design & Prototyping",
+      "description": "Parametric assemblies, interference validation, and custom mechanism design in SolidWorks and Autodesk Fusion 360 with live interactive 3D WebGL inspection.",
+      "longDescription": "• Modeled complex multi-body assemblies incorporating parametric constraints, GD&T tolerancing, and design for additive manufacturing (DFAM).\n\n• Conducted interference checks and dynamic clearance studies to prevent binding in articulating linkages, gimbals, and modular sub-assemblies.\n\n• Optimized wall thicknesses, rib reinforcements, and print orientations to maximize tensile and shear strength while minimizing component mass.\n\n• Interactive 3D STL viewer available directly on this portfolio under /cad for real-time mesh inspection and wireframe examination.",
       "featured": true,
       "tags": [
         "SolidWorks",
         "Autodesk Fusion 360",
-        "Interactive WebGL",
         "GD&T",
-        "Mechanism Design"
+        "Assembly Modeling",
+        "DFAM",
+        "Interactive 3D"
       ],
       "demoUrl": "/cad",
       "githubUrl": "https://github.com/ShreyaanVashishtha",
@@ -180,6 +202,14 @@
         {
           "name": "GD&T Tolerancing & Packaging",
           "level": "Precision Engineering"
+        },
+        {
+          "name": "Arduino & Microcontrollers",
+          "level": "Hardware Prototyping & C++"
+        },
+        {
+          "name": "Circuit Wiring & Calibration",
+          "level": "L293D, LDRs, Multimeter"
         }
       ]
     },
@@ -232,15 +262,27 @@
   ],
   "experience": [
     {
+      "id": "exp-cansat",
+      "role": "Mechanical Engineer @ CanSat",
+      "company": "Astrix - Student Space Exploration",
+      "period": "Nov 2026 — Present (On-site, Hong Kong SAR)",
+      "description": "Engineering structural subsystems, payload packaging, and descent recovery mechanisms for competition CanSat aerospace vehicles.",
+      "highlights": [
+        "Designing structural subsystems and mechanical enclosures for CanSat micro-payload architecture.",
+        "Prototyping high-tolerance components using CAD and rapid 3D printing to validate mechanical reliability under flight loads.",
+        "Collaborating with cross-functional sub-teams on spatial packaging, release interfaces, and mission competition constraints."
+      ]
+    },
+    {
       "id": "exp-1",
-      "role": "Mechanical Engineer (Project Aquanaut)",
+      "role": "Mechanical Engineer @ Project Aquanaut",
       "company": "Astrix - Student Space Exploration",
       "period": "Sep 2026 — Present (On-site, Hong Kong SAR)",
       "description": "Spearheading the mechanical design of the primary hull for a custom autonomous underwater submersible using SOLIDWORKS and Fusion 360.",
       "highlights": [
         "Spearheading the mechanical design of the primary hull for a custom underwater submersible using SOLIDWORKS.",
         "Prototyping scale models and mechanical enclosures using 3D printing and conventional manufacturing techniques to validate spatial packaging and structural tolerances.",
-        "Co-leading cross-functional engineering team coordination for an 8-member project transition from concept to deployable prototype."
+        "Co-leading cross-functional team coordination for an 8-member engineering project transition from concept to deployable prototype."
       ]
     },
     {
@@ -248,11 +290,11 @@
       "role": "Aerodynamic & Descent Control Engineer",
       "company": "Astrix - Student Space Exploration",
       "period": "Sep 2025 — Oct 2026 (Hybrid, Hong Kong SAR)",
-      "description": "Contributed to the Aerodynamic & Descent Control team, engineering flight recovery systems and CanSat mechanisms.",
+      "description": "Worked as a junior engineer in the Aerodynamic & Descent Control team, involved in mechanism design, testing, and control considerations for flight and recovery systems.",
       "highlights": [
-        "Engineered flight recovery mechanisms for CanSat and high-altitude vehicles, focusing on parachute/paraglider deployment dynamics and descent control.",
+        "Engineered flight recovery mechanisms for CanSat and aerospace systems, focusing on parachute/paraglider deployment dynamics and descent control.",
         "Designed, iterated, and prototyped structural mechanisms using SolidWorks, ensuring vehicle packaging and recovery system reliability.",
-        "Collaborated across multidisciplinary Astrix rocketry sub-teams to evaluate descent rates and stability against mission constraints."
+        "Collaborated across multidisciplinary Astrix teams to evaluate descent rates and aerodynamic stability against mission constraints."
       ]
     },
     {
@@ -260,12 +302,12 @@
       "role": "Junior R&D Intern (UAV Systems)",
       "company": "ZERODRAG",
       "period": "Jul 2026 — Aug 2026 (Noida, Uttar Pradesh, India)",
-      "description": "Hands-on engineering internship focused on UAV drone frame design, rapid 3D-printed prototyping, and iterative flight testing.",
+      "description": "Designed and developed UAV drone frames and mechanical components using CAD (SolidWorks) and rapid prototyping (3D printing). Conducted iterative testing and optimization under real-world conditions.",
       "highlights": [
         "Designed and optimized UAV drone frames using Autodesk Fusion 360 and precision CAD modeling.",
         "Developed and tested 3D-printed prototypes through rapid iteration, turning concept designs into functional flight hardware.",
         "Identified structural stress points and refined component tolerances based on physical test results.",
-        "Gained deep product development experience taking ideas from CAD modeling to physical, working flight systems."
+        "Gained deep product development cycle experience taking ideas from CAD modeling to physical, working flight systems."
       ]
     },
     {
@@ -287,7 +329,7 @@
       "period": "Sep 2025 — Present (Hong Kong SAR)",
       "description": "Serving as an active committee member for the Institution of Mechanical Engineers (IMechE) Hong Kong Young Members Section.",
       "highlights": [
-        "Coordinated engineering seminars, student workshops, and professional networking initiatives.",
+        "Coordinated engineering seminars, technical workshops, and professional networking initiatives.",
         "Promoted mechanical engineering disciplines and career pathways among young engineers and university students in Hong Kong."
       ]
     },
@@ -323,7 +365,7 @@
       "location": "Hong Kong SAR",
       "score": "Undergraduate",
       "highlights": [
-        "Astrix Team Member (Descent & Payload, Project Aquanaut)",
+        "Astrix Team Member (Descent & Payload, Project Aquanaut, CanSat)",
         "MAE Department Peer Mentor / Advisor",
         "Focused study in mechanical systems, aerospace dynamics, and computational mechanics."
       ]
