@@ -56,6 +56,7 @@ export function CADModelViewer({
   );
   const [isTouchEngaged, setIsTouchEngaged] = useState<boolean>(false);
   const [activeView, setActiveView] = useState<'iso' | 'top' | 'front' | 'side'>('iso');
+  const [webglError, setWebglError] = useState<boolean>(false);
 
   const isTouchEngagedRef = useRef(isTouchEngaged);
   useEffect(() => {
@@ -354,12 +355,20 @@ export function CADModelViewer({
     camera.position.set(5.5, 4.0, 6.5);
     cameraRef.current = camera;
 
-    // 3. Renderer
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-    });
+    // 3. Renderer with graceful WebGL fallback
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+      });
+    } catch (err) {
+      console.warn('WebGL initialization failed in CAD viewer:', err);
+      setWebglError(true);
+      setIsLoading(false);
+      return;
+    }
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -709,6 +718,26 @@ export function CADModelViewer({
         ref={containerRef}
         className="w-full h-full absolute inset-0 cursor-grab active:cursor-grabbing"
       />
+
+      {/* WebGL Graceful Fallback if Hardware Acceleration / Context is Unavailable */}
+      {webglError && (
+        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 text-center bg-zinc-950/95 space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-cyan-400 shadow-xl">
+            <Box className="w-7 h-7" />
+          </div>
+          <div className="space-y-1.5 max-w-sm">
+            <h3 className="text-base font-semibold text-white">3D Viewport Hardware Acceleration Unavailable</h3>
+            <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+              WebGL hardware acceleration is disabled or unsupported in this browser environment. Specifications and design assets are accessible below.
+            </p>
+          </div>
+          {model.thumbnailUrl && (
+            <div className="relative w-64 aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-lg mt-2">
+              <img src={model.thumbnailUrl} alt={model.title} className="w-full h-full object-cover" />
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Top HUD Status Bar */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">

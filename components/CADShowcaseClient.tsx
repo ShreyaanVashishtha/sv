@@ -23,6 +23,56 @@ interface CADShowcaseClientProps {
   cadSettings?: CADSettings;
 }
 
+class CADViewerErrorBoundary extends React.Component<
+  { fallbackModel: CADModelItem; children: React.ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { fallbackModel: CADModelItem; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  componentDidCatch(error: any) {
+    console.warn('CAD Viewer Error Caught by Boundary:', error);
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="relative rounded-3xl border border-white/10 bg-[#07090e] p-8 flex flex-col items-center justify-center text-center min-h-[520px] space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-zinc-900 border border-white/10 flex items-center justify-center text-cyan-400 shadow-xl">
+            <Box className="w-7 h-7" />
+          </div>
+          <div className="space-y-1.5 max-w-sm">
+            <h3 className="text-base font-semibold text-white">3D Viewport Hardware Acceleration Unavailable</h3>
+            <p className="text-xs text-zinc-400 font-mono leading-relaxed">
+              WebGL hardware acceleration is disabled or unsupported in this browser environment. Specifications and design assets are accessible below.
+            </p>
+          </div>
+          {this.props.fallbackModel.thumbnailUrl && (
+            <div className="relative w-64 aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-lg mt-2">
+              <img
+                src={this.props.fallbackModel.thumbnailUrl}
+                alt={this.props.fallbackModel.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => this.setState({ hasError: false })}
+            className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-mono transition-all border border-white/10"
+          >
+            Retry 3D Viewport
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseClientProps) {
   const visibleModels = initialModels.filter((m) => !m.hidden);
   const [activeModelId, setActiveModelId] = useState<string>(
@@ -104,12 +154,13 @@ export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseCli
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Interactive 3D Canvas Container */}
         <div className="lg:col-span-7 flex flex-col space-y-4">
-          <CADModelViewer
-            key={activeModel.id}
-            model={activeModel}
-            wireframeDefault={cadSettings?.wireframeDefault}
-            className="w-full"
-          />
+          <CADViewerErrorBoundary key={activeModel.id} fallbackModel={activeModel}>
+            <CADModelViewer
+              model={activeModel}
+              wireframeDefault={cadSettings?.wireframeDefault}
+              className="w-full"
+            />
+          </CADViewerErrorBoundary>
 
           {/* Quick Caption Under Viewport */}
           <div className="flex items-center justify-between text-xs font-mono text-zinc-400 px-1">
