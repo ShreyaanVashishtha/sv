@@ -144,7 +144,7 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24 border-t border-white/5 relative bg-mesh">
+    <section id="contact" className="py-14 md:py-16 border-t border-white/5 relative bg-mesh">
       <div className="max-w-5xl mx-auto px-6">
         {/* Section Header */}
         <div className="mb-10">

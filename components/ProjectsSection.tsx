@@ -67,19 +67,19 @@ export function ProjectsSection({
   }
 
   return (
-    <section id="projects" className="pt-10 pb-20 md:pt-14 md:pb-24 border-t border-white/5 relative">
+    <section id="projects" className="pt-8 pb-14 md:pt-10 md:pb-16 border-t border-white/5 relative">
       <div className="max-w-5xl mx-auto px-6">
         {/* Section Header */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-2">
+        <div className="mb-6 md:mb-8">
+          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-1.5">
             <FolderGit2 className="w-4 h-4 text-white" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm md:text-base text-zinc-400 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-xs md:text-sm text-zinc-400 mt-1.5 max-w-2xl leading-relaxed">
               {subtitle}
             </p>
           )}
@@ -87,7 +87,7 @@ export function ProjectsSection({
 
         {/* Category Filter Pills (Only shown when there are more than 3 projects across distinct categories) */}
         {safeProjects.length > 3 && categories.length > 2 && (
-          <div className="flex flex-wrap items-center gap-2 mb-10">
+          <div className="flex flex-wrap items-center gap-2 mb-8">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat;
               const count =
@@ -166,9 +166,9 @@ export function ProjectsSection({
                   </div>
                 )}
 
-                <div className="p-6 sm:p-7">
+                <div className="p-5 sm:p-6">
                   {(!showImages || !project.imageUrl) && (
-                    <div className="flex items-start justify-between gap-4 mb-4">
+                    <div className="flex items-start justify-between gap-4 mb-3">
                       <span className="text-xs font-mono text-zinc-300 px-3 py-1 rounded-full bg-zinc-800/80 border border-white/10">
                         {project.category || 'General'}
                       </span>
@@ -182,20 +182,20 @@ export function ProjectsSection({
                     </div>
                   )}
 
-                  <h3 className="text-xl font-bold text-white group-hover:text-zinc-200 transition-colors mb-2 tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-zinc-200 transition-colors mb-1.5 tracking-tight">
                     {project.title}
                   </h3>
 
-                  <p className="text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-6">
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4">
                     {project.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-6 pb-6 sm:px-7 sm:pb-7">
+              <div className="px-5 pb-5 sm:px-6 sm:pb-6">
                 {/* Tags */}
                 {Array.isArray(project.tags) && project.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mb-6">
+                  <div className="flex flex-wrap gap-1.5 mb-4">
                     {project.tags.map((tag, idx) => (
                       <span
                         key={idx}
@@ -208,7 +208,7 @@ export function ProjectsSection({
                 )}
 
                 {/* Footer links */}
-                <div className="flex items-center justify-between pt-4 border-t border-white/5 text-xs">
+                <div className="flex items-center justify-between pt-3 border-t border-white/5 text-xs">
                   <span className="text-zinc-400 group-hover:text-white transition-colors flex items-center gap-1 font-medium">
                     <span>Architecture &amp; Specs</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />

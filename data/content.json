@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "updatedAt": 1800000000050,
+  "version": "2.2.0",
+  "updatedAt": 1800000000075,
   "profile": {
     "name": "Shreyaan Vashishtha",
     "handle": "",
@@ -240,15 +240,15 @@
       "items": [
         {
           "name": "Classical Mechanics & Physics",
-          "level": "IB HL Grade 7"
+          "level": "Applied Mechanics & Dynamics"
         },
         {
           "name": "Mathematics: Analysis & Approaches",
-          "level": "IB HL Grade 6"
+          "level": "Calculus & Differential Equations"
         },
         {
           "name": "Quantitative Economics",
-          "level": "IB HL Grade 6"
+          "level": "Micro & Macroeconomic Modeling"
         },
         {
           "name": "Critical Thinking & Mindware",
@@ -344,17 +344,6 @@
         "Provided academic guidance, design project mentorship, and curriculum navigation for junior Mechanical Engineering undergraduates.",
         "Facilitated study sessions, peer problem-solving, and transition into university engineering programs."
       ]
-    },
-    {
-      "id": "exp-7",
-      "role": "Mathematics Mentor (Math Buddies)",
-      "company": "Creative Secondary School",
-      "period": "2023 — 2024 (Hong Kong SAR)",
-      "description": "Mentored junior students in mathematics through the Math Buddies program, offering weekly support to students and helping in improving their confidence and understanding of key concepts.",
-      "highlights": [
-        "Mentored junior cohorts to reinforce algebra, geometry, and foundational numeracy.",
-        "Fostered student confidence through personalized diagnostic problem solving."
-      ]
     }
   ],
   "education": [
@@ -377,14 +366,11 @@
       "institution": "Creative Secondary School 啓思中學",
       "period": "Aug 2019 — May 2025",
       "location": "Hong Kong SAR",
-      "score": "Combined Grade: 38 Pts",
+      "score": "",
       "highlights": [
         "Jacaranda House Committee Vice-Captain",
-        "Founder/Host of Unsolved (Mystery-Solving ECA)",
-        "Athletics Team & Badminton Team",
-        "Physics (HL): 7 | Mathematics: Analysis & Approaches (HL): 6 | Economics (HL): 6",
-        "Design Technology (SL): 5 | English A: Lang & Lit (SL): 6 | Spanish AB initio (SL): 5",
-        "Theory of Knowledge: A | Extended Essay: B"
+        "Founder & Host of Unsolved (Mystery-Solving ECA)",
+        "Athletics Team & Badminton Team"
       ]
     }
   ],
@@ -426,16 +412,8 @@
       "title": "GCSE Chinese (Mandarin)",
       "issuer": "Pearson Edexcel",
       "date": "June 2023",
-      "score": "Grade 7",
+      "score": "Certified Proficiency",
       "details": "Certified Chinese Mandarin proficiency"
-    },
-    {
-      "id": "cert-3",
-      "title": "IB Middle Years Programme (MYP)",
-      "issuer": "International Baccalaureate",
-      "date": "June 2022",
-      "score": "Honors Distinction",
-      "details": "Integrated Sciences: 7, ICT: 7, Physical Education: 7, Mathematics: 6"
     }
   ],
   "photos": [

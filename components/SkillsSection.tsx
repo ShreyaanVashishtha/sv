@@ -32,42 +32,42 @@ export function SkillsSection({
   };
 
   return (
-    <section id="skills" className="py-24 border-t border-white/5 relative bg-zinc-950/40">
+    <section id="skills" className="py-14 md:py-16 border-t border-white/5 relative bg-zinc-950/40">
       <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-12">
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-2">
+        <div className="mb-8">
+          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-1.5">
             <Cpu className="w-4 h-4 text-white" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm md:text-base text-zinc-400 mt-2 max-w-2xl">
+            <p className="text-xs md:text-sm text-zinc-400 mt-1.5 max-w-2xl">
               {subtitle}
             </p>
           )}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
           {safeSkills.map((categoryGroup, index) => (
             <div
               key={index}
-              className="p-6 rounded-2xl bg-zinc-900/30 border border-white/10 hover:border-white/25 hover:-translate-y-1 hover:shadow-card-subtle transition-all duration-300 backdrop-blur-sm"
+              className="p-5 md:p-6 rounded-2xl bg-zinc-900/30 border border-white/10 hover:border-white/25 hover:-translate-y-0.5 hover:shadow-card-subtle transition-all duration-300 backdrop-blur-sm"
             >
-              <div className="flex items-center gap-2.5 mb-5 pb-3 border-b border-white/5">
+              <div className="flex items-center gap-2.5 mb-3.5 pb-2.5 border-b border-white/5">
                 {getCategoryIcon(categoryGroup.category)}
-                <h3 className="font-semibold text-white tracking-tight text-base">
+                <h3 className="font-semibold text-white tracking-tight text-sm md:text-base">
                   {categoryGroup.category}
                 </h3>
               </div>
 
               {Array.isArray(categoryGroup.items) && categoryGroup.items.length > 0 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2">
                   {categoryGroup.items.map((skill, idx) => (
                     <div
                       key={idx}
-                      className="px-3 py-1.5 rounded-xl bg-zinc-900/90 border border-white/5 text-xs font-medium text-zinc-300 hover:text-white hover:border-white/20 hover:bg-zinc-800/80 transition-all duration-200"
+                      className="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/5 text-xs font-medium text-zinc-300 hover:text-white hover:border-white/20 hover:bg-zinc-800/80 transition-all duration-200"
                     >
                       {skill.name}
                     </div>

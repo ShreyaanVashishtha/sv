@@ -31,19 +31,19 @@ export function EducationSection({
   }
 
   return (
-    <section id="education" className="py-24 border-t border-white/5 relative bg-zinc-950/30">
+    <section id="education" className="py-14 md:py-16 border-t border-white/5 relative bg-zinc-950/30">
       <div className="max-w-5xl mx-auto px-6">
         {/* Section Header */}
-        <div className="mb-12">
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-2">
+        <div className="mb-8">
+          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-1.5">
             <GraduationCap className="w-4 h-4 text-white" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm md:text-base text-zinc-400 mt-2 max-w-2xl">
+            <p className="text-xs md:text-sm text-zinc-400 mt-1.5 max-w-2xl">
               {subtitle}
             </p>
           )}
@@ -51,21 +51,21 @@ export function EducationSection({
 
         {/* Education Cards */}
         {safeEducation.length > 0 && (
-          <div className="space-y-6 mb-16">
+          <div className="space-y-4 md:space-y-5 mb-10">
             {safeEducation.map((item) => (
               <div
                 key={item.id}
-                className="p-6 md:p-8 rounded-3xl bg-zinc-900/40 border border-white/10 hover:border-white/25 hover:-translate-y-1 hover:shadow-card-subtle transition-all duration-300"
+                className="p-5 md:p-6 rounded-2xl bg-zinc-900/40 border border-white/10 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-card-subtle transition-all duration-300"
               >
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 mb-4">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-3">
                   <div>
-                    <h3 className="text-xl font-bold text-white tracking-tight">
+                    <h3 className="text-base md:text-lg font-bold text-white tracking-tight">
                       {item.degree}
                     </h3>
-                    <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-400 mt-1">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs md:text-sm text-zinc-400 mt-0.5">
                       <span className="font-semibold text-zinc-200">{item.institution}</span>
                       {item.location && (
-                        <span className="flex items-center gap-1 text-xs text-zinc-500">
+                        <span className="flex items-center gap-1 text-[11px] text-zinc-500">
                           <MapPin className="w-3 h-3" />
                           {item.location}
                         </span>
@@ -75,12 +75,12 @@ export function EducationSection({
 
                   <div className="flex flex-wrap items-center gap-2">
                     {item.score && item.score.trim() !== '' && (
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20">
                         {item.score}
                       </span>
                     )}
                     {item.period && (
-                      <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-zinc-400 bg-zinc-800/60 border border-white/5">
+                      <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono text-zinc-400 bg-zinc-800/60 border border-white/5">
                         <Calendar className="w-3 h-3" />
                         {item.period}
                       </span>
@@ -89,12 +89,12 @@ export function EducationSection({
                 </div>
 
                 {Array.isArray(item.highlights) && item.highlights.length > 0 && (
-                  <ul className="space-y-2 pt-3 border-t border-white/5">
+                  <ul className="space-y-1.5 pt-2.5 border-t border-white/5">
                     {item.highlights
                       .filter((h) => h && h.trim())
                       .map((highlight, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-xs md:text-sm text-zinc-300">
-                          <CheckCircle2 className="w-4 h-4 text-zinc-500 mt-0.5 shrink-0" />
+                        <li key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-zinc-500 mt-0.5 shrink-0" />
                           <span>{highlight}</span>
                         </li>
                       ))}
@@ -108,35 +108,35 @@ export function EducationSection({
         {/* Certifications & Exams Row */}
         {safeCertifications.length > 0 && (
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-6">
+            <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-4">
               <Award className="w-4 h-4 text-white" />
               <span>{certificationsTitle}</span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
               {safeCertifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="p-5 rounded-2xl bg-zinc-900/30 border border-white/10 hover:border-white/20 hover:-translate-y-1 hover:shadow-card-subtle transition-all duration-300 flex flex-col justify-between"
+                  className="p-4 rounded-xl bg-zinc-900/30 border border-white/10 hover:border-white/20 hover:-translate-y-0.5 hover:shadow-card-subtle transition-all duration-300 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-[11px] font-mono text-zinc-500 block mb-1">
+                    <span className="text-[10px] font-mono text-zinc-500 block mb-1">
                       {cert.issuer} {cert.date ? `• ${cert.date}` : ''}
                     </span>
-                    <h4 className="text-sm font-bold text-white mb-1.5">
+                    <h4 className="text-xs sm:text-sm font-bold text-white mb-1 leading-snug">
                       {cert.title}
                     </h4>
                     {cert.details && (
-                      <p className="text-xs text-zinc-400 leading-relaxed font-mono">
+                      <p className="text-[11px] text-zinc-400 leading-relaxed font-mono line-clamp-2">
                         {cert.details}
                       </p>
                     )}
                   </div>
 
                   {cert.score && cert.score.trim() !== '' && (
-                    <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between">
-                      <span className="text-[11px] text-zinc-500 font-medium">Result</span>
-                      <span className="text-xs font-bold text-white font-mono bg-zinc-800 px-2 py-0.5 rounded">
+                    <div className="mt-3 pt-2.5 border-t border-white/5 flex items-center justify-between">
+                      <span className="text-[10px] text-zinc-500 font-medium">Result</span>
+                      <span className="text-[11px] font-bold text-white font-mono bg-zinc-800 px-2 py-0.5 rounded">
                         {cert.score}
                       </span>
                     </div>
