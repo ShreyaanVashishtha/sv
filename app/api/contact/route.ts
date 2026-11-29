@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
       try {
         const fromAddress =
           process.env.EMAIL_FROM ||
-          'sv7.dev Dispatches <onboarding@resend.dev>';
+          'sv7.dev Contact Form <onboarding@resend.dev>';
 
         const emailHtml = `
 <!DOCTYPE html>
@@ -83,7 +83,7 @@ export async function POST(request: NextRequest) {
 <body>
   <div class="card">
     <div class="header">
-      <div class="brand">&#9679; sv7.dev Dispatch Received</div>
+      <div class="brand">&#9679; sv7.dev Message Received</div>
       <div class="title">${escapeHtml(saved.subject)}</div>
     </div>
     <div class="field">

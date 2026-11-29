@@ -1,6 +1,6 @@
 {
-  "version": "2.2.0",
-  "updatedAt": 1800000000075,
+  "version": "2.3.0",
+  "updatedAt": 1800000000100,
   "profile": {
     "name": "Shreyaan Vashishtha",
     "handle": "",
@@ -829,17 +829,17 @@
       "experienceSubtitle": "Engineering teams, UAV hardware prototyping, pedagogical mentorship, and technical leadership.",
       "educationEyebrow": "Academic Background",
       "educationTitle": "Education & Honors",
-      "educationSubtitle": "Undergraduate mechanical engineering at HKUST, International Baccalaureate diploma, and certified credentials.",
+      "educationSubtitle": "Undergraduate mechanical engineering at HKUST and certified credentials.",
       "certificationsEyebrow": "Standardized Credentials",
       "certificationsTitle": "Exams & Certifications",
       "contactEyebrow": "Get in Touch",
-      "contactTitle": "Let's Build Something Meaningful",
+      "contactTitle": "Get in Touch",
       "contactSubtitle": "Interested in aerospace engineering, Astrix rocketry, submersible systems, or technical collaboration? Reach out directly."
     },
     "terminal": {
       "windowTitle": "bash — sv7.dev",
       "commandPrompt": "curl -s https://sv7.dev/api/content | jq .profile",
-      "customOutput": "{\n  \"handle\": \"shreyaanv\",\n  \"status\": \"active\",\n  \"university\": \"HKUST\",\n  \"focus\": [\n    \"Aerospace Systems\",\n    \"Descent Recovery\",\n    \"Numerical Python\",\n    \"Parametric CAD\"\n  ],\n  \"availability\": \"Open for high-impact projects & engineering research\"\n}",
+      "customOutput": "{\n  \"handle\": \"shreyaanv\",\n  \"status\": \"active\",\n  \"university\": \"HKUST\",\n  \"focus\": [\n    \"Aerospace Systems\",\n    \"Descent Recovery\",\n    \"Numerical Python\",\n    \"Parametric CAD\"\n  ],\n  \"availability\": \"Open for engineering internships & research\"\n}",
       "copyButtonText": "Copy",
       "copiedText": "Copied",
       "expandText": "View JSON response",
@@ -979,7 +979,7 @@
     "experienceSubtitle": "Engineering teams, UAV hardware prototyping, pedagogical mentorship, and technical leadership.",
     "educationEyebrow": "Academic Background",
     "educationTitle": "Education & Honors",
-    "educationSubtitle": "Mechanical Engineering at HKUST, IB Diploma, and continuous technical certifications.",
+    "educationSubtitle": "Mechanical Engineering undergraduate at HKUST and technical credentials.",
     "contactEyebrow": "Direct Inquiries",
     "contactTitle": "Let's Collaborate",
     "contactSubtitle": "Open to mechanical engineering internships, aerospace R&D roles, and technical project collaborations."

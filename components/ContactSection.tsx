@@ -34,8 +34,8 @@ export function ContactSection({
   profile,
   socials,
   contactMessage,
-  eyebrow = 'Initiate Contact',
-  title = "Let's Build Something Meaningful",
+  eyebrow = 'Get in Touch',
+  title = 'Get in Touch',
   subtitle,
   contactSettings,
 }: ContactSectionProps) {
@@ -118,7 +118,8 @@ export function ContactSection({
     (s) =>
       s.url !== '#contact' &&
       !s.name.toLowerCase().includes('dispatch') &&
-      !s.name.toLowerCase().includes('contact')
+      !s.name.toLowerCase().includes('contact') &&
+      !s.name.toLowerCase().includes('message')
   );
 
   // If Instagram @sv.snap is not explicitly in socials, include it for completeness

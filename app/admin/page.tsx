@@ -1457,8 +1457,8 @@ export default function AdminPage() {
     educationSubtitle: '',
     certificationsEyebrow: 'Standardized Credentials',
     certificationsTitle: 'Standardized Exams & Certifications',
-    contactEyebrow: 'Initiate Contact',
-    contactTitle: "Let's Build Something Meaningful",
+    contactEyebrow: 'Get in Touch',
+    contactTitle: 'Get in Touch',
     contactSubtitle: '',
   };
   const terminal = settings.terminal || {
@@ -1503,13 +1503,13 @@ export default function AdminPage() {
 
   const navCategories: NavCategory[] = [
     {
-      title: 'Mission Control',
+      title: 'Dashboard',
       items: [
         {
           id: 'overview',
           label: 'Dashboard Overview',
           icon: LayoutDashboard,
-          description: 'Telemetry, rapid toggles & health metrics',
+          description: 'System status, section toggles & summary',
         },
       ],
     },
@@ -1542,7 +1542,7 @@ export default function AdminPage() {
         },
         {
           id: 'skills',
-          label: `Skills Matrix (${data.skills.length})`,
+          label: `Skills & Capabilities (${data.skills.length})`,
           icon: Layers,
           badge: `${data.skills.length}`,
         },
@@ -2015,10 +2015,10 @@ export default function AdminPage() {
 
         {/* Content Editor Panel */}
         <main className="flex-1 min-w-0">
-          {/* TAB: MISSION CONTROL OVERVIEW */}
+          {/* TAB: DASHBOARD OVERVIEW */}
           {activeTab === 'overview' && (
             <div className="space-y-8 animate-fadeIn">
-              {/* Executive Welcome & Health Banner */}
+              {/* Welcome & Health Banner */}
               <div className="relative overflow-hidden p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-zinc-900/90 via-zinc-900/50 to-zinc-950 border border-white/10 shadow-2xl backdrop-blur-xl">
                 <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                   <div className="space-y-2 max-w-2xl">
@@ -2029,7 +2029,7 @@ export default function AdminPage() {
                       <span className="text-zinc-300 font-mono font-medium">Content Version #v{String(data.version || '2.1.0').replace(/^v/i, '')}</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
-                      Mission Control & Overview
+                      Dashboard Overview
                     </h2>
                     <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
                       Welcome back, Shreyaan. All portfolio systems, 3D CAD models, visual media, and dynamic routes are synchronized and serving live from this unified CMS.
@@ -2183,7 +2183,7 @@ export default function AdminPage() {
                   <div>
                     <h3 className="text-base font-bold text-white flex items-center gap-2">
                       <Sliders className="w-4 h-4 text-cyan-400" />
-                      Executive Quick Switches
+                      Section Visibility Toggles
                     </h3>
                     <p className="text-xs text-zinc-400 mt-0.5">
                       Instant toggles that modify high-visibility homepage features in real-time.
@@ -2428,7 +2428,7 @@ export default function AdminPage() {
                 )}
               </div>
 
-              {/* Section Directory & Quick Jump Matrix */}
+              {/* Section Directory */}
               <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-4">
                 <div>
                   <h3 className="text-sm font-bold text-white">Full CMS Directory</h3>
@@ -3662,7 +3662,7 @@ export default function AdminPage() {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-white">Skills Matrix & Categories</h2>
+                  <h2 className="text-base font-bold text-white">Skills & Categories</h2>
                   <p className="text-xs text-zinc-400">Configure engineering disciplines and proficiency levels.</p>
                 </div>
                 <button
@@ -4392,7 +4392,7 @@ export default function AdminPage() {
           {activeTab === 'contact' && (
             <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 space-y-4">
               <div>
-                <h2 className="text-base font-bold text-white mb-1">Contact Dispatch & Form Labels</h2>
+                <h2 className="text-base font-bold text-white mb-1">Contact Form & Labels</h2>
                 <p className="text-xs text-zinc-400">
                   Granularly edit every field label, input placeholder, and button text on the contact section.
                 </p>
@@ -4564,7 +4564,7 @@ export default function AdminPage() {
                         Hide Personal Email From Web Scrapers
                       </span>
                       <span className="text-[11px] text-zinc-400 block mt-0.5">
-                        When enabled, your private email is never rendered in public HTML or mailto links. Visitors use the on-site dispatch form, keeping you 100% spam-free.
+                        When enabled, your private email is never rendered in public HTML or mailto links. Visitors use the on-site contact form, keeping you 100% spam-free.
                       </span>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer shrink-0 ml-4">
@@ -4680,7 +4680,7 @@ export default function AdminPage() {
                   <div>
                     <h2 className="text-base font-bold text-white mb-1 flex items-center gap-2">
                       <Inbox className="w-5 h-5 text-zinc-300" />
-                      <span>Inquiries Inbox & Visitor Dispatches</span>
+                      <span>Inquiries & Messages</span>
                     </h2>
                     <p className="text-xs text-zinc-400">
                       Messages received directly from your sv7.dev contact form. Private, spam-protected, and stored securely.
@@ -4708,7 +4708,7 @@ export default function AdminPage() {
                     <Inbox className="w-10 h-10 text-zinc-600 mx-auto mb-3" />
                     <h3 className="text-sm font-semibold text-zinc-300 mb-1">No Inquiries Received Yet</h3>
                     <p className="text-xs text-zinc-500 max-w-sm mx-auto">
-                      When visitors send a dispatch through the contact form on sv7.dev, you will see their message right here.
+                      When visitors send a message through the contact form on sv7.dev, you will see their message right here.
                     </p>
                   </div>
                 ) : (
@@ -4820,7 +4820,7 @@ export default function AdminPage() {
                             <button
                               onClick={() => handleDeleteMessage(selectedMessage.id)}
                               className="flex items-center gap-1 text-xs text-rose-400 hover:text-rose-300 px-3 py-1.5 rounded-lg border border-rose-500/20 hover:bg-rose-500/10 transition-all"
-                              title="Delete dispatch"
+                              title="Delete message"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                               <span>Delete</span>
@@ -8086,7 +8086,7 @@ export default function AdminPage() {
                   {[
                     { key: 'heroMetrics', label: 'Hero Metrics Counters' },
                     { key: 'projects', label: 'Selected Works & Projects' },
-                    { key: 'skills', label: 'Technical Capabilities Matrix' },
+                    { key: 'skills', label: 'Skills & Technical Capabilities' },
                     { key: 'experience', label: 'Experience & Milestones' },
                     { key: 'education', label: 'Education & Academics' },
                     { key: 'certifications', label: 'Certifications & Honors' },

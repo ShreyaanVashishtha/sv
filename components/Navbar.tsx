@@ -104,6 +104,10 @@ export function Navbar({ status, siteName, cvUrl, headerSettings }: NavbarProps)
   };
 
   useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
     const handleScroll = () => {
       const isScrolled = window.scrollY > 20;
       setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev));

@@ -20,7 +20,7 @@ Welcome to **sv7.dev**, an Apple-inspired minimalist developer portfolio, engine
 - **Main Homepage**: `http://localhost:3000/`
   - **Hero Section**: Headline, tagline, live availability badge with pulsing indicator, high-level metrics.
   - **Featured Projects**: Filter by category ("Systems & Cloud", "Frontend & UI", etc.), interactive architecture modal view, demo and GitHub links.
-  - **Skills Matrix**: Categorized tech stack and proficiency badges.
+  - **Skills & Disciplines**: Categorized engineering tools and proficiency areas.
   - **Experience & Milestones**: Clean timeline view with career achievements.
   - **Interactive Terminal**: CLI snippet card mimicking `curl https://sv7.dev/api/content` with response inspector.
   - **Contact & Inquiries**: Direct message composer and social networks grid.

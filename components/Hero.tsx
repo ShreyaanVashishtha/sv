@@ -66,7 +66,7 @@ export function Hero({
 
   // Avoid duplicating contact link in socials if contact button is already visible
   const cleanSocials = (socials || []).filter((s) => {
-    if (hideRawEmail && (s.url === '#contact' || s.name.toLowerCase().includes('dispatch') || s.name.toLowerCase().includes('contact'))) {
+    if (hideRawEmail && (s.url === '#contact' || s.name.toLowerCase().includes('dispatch') || s.name.toLowerCase().includes('contact') || s.name.toLowerCase().includes('message'))) {
       return false;
     }
     if (!cvUrl && s.url.includes('linkedin.com')) {

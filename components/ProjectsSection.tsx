@@ -258,7 +258,7 @@ export function ProjectsSection({
       {/* Modal for In-Depth Project View (Portaled directly to document.body to prevent parent transform clipping) */}
       {mounted && activeModalProject && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md transition-opacity duration-200"
           onClick={() => setActiveModalProject(null)}
           role="presentation"
         >
@@ -266,7 +266,7 @@ export function ProjectsSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="relative w-full max-w-2xl bg-zinc-900 border border-white/15 rounded-3xl p-6 md:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto z-10"
+            className="relative w-full max-w-2xl bg-zinc-900 border border-white/15 rounded-3xl p-6 md:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto z-10 my-auto animate-fadeIn"
             onClick={(e) => e.stopPropagation()}
           >
             <button

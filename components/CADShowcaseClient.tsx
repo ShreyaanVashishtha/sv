@@ -147,7 +147,7 @@ export function CADShowcaseClient({ initialModels, cadSettings }: CADShowcaseCli
             </p>
           </div>
 
-          {/* Technical Specifications Matrix */}
+          {/* Technical Specifications */}
           <div className="space-y-3">
             <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
               Specifications

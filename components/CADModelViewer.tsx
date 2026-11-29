@@ -710,7 +710,7 @@ export function CADModelViewer({
         className="w-full h-full absolute inset-0 cursor-grab active:cursor-grabbing"
       />
 
-      {/* Top HUD Telemetry Bar */}
+      {/* Top HUD Status Bar */}
       <div className="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none z-10">
         <div className="flex items-center gap-2 pointer-events-auto">
           <div className="px-3 py-1.5 rounded-xl bg-zinc-950/80 border border-white/10 backdrop-blur-md flex items-center gap-2 text-xs font-mono text-zinc-300">

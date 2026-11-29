@@ -91,11 +91,11 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     experienceSubtitle: 'Engineering teams, UAV hardware prototyping, pedagogical mentorship, and technical leadership.',
     educationEyebrow: 'Academic Background',
     educationTitle: 'Education & Honors',
-    educationSubtitle: 'Undergraduate mechanical engineering at HKUST, International Baccalaureate diploma, and certified credentials.',
+    educationSubtitle: 'Undergraduate mechanical engineering at HKUST and certified credentials.',
     certificationsEyebrow: 'Standardized Credentials',
     certificationsTitle: 'Exams & Certifications',
     contactEyebrow: 'Get in Touch',
-    contactTitle: "Let's Build Something Meaningful",
+    contactTitle: 'Get in Touch',
     contactSubtitle: 'Interested in aerospace engineering, Astrix rocketry, submersible systems, or technical collaboration? Reach out directly.',
   },
   terminal: {
@@ -107,7 +107,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
         status: 'active',
         university: 'HKUST',
         focus: ['Aerospace Systems', 'Descent Recovery', 'Numerical Python', 'Parametric CAD'],
-        availability: 'Open for high-impact projects & engineering research',
+        availability: 'Open for engineering internships & research',
       },
       null,
       2
