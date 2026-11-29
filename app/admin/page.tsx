@@ -611,14 +611,17 @@ export default function AdminPage() {
       const json = await res.json();
       if (res.ok && json.success) {
         setIsDatabaseConnected(!!json.isDatabaseConnected);
+        if (json.data?.version) {
+          setData((prev) => (prev ? { ...prev, version: json.data.version } : prev));
+        }
         lastSavedDataStringRef.current = JSON.stringify(payload);
         setAutoSaveStatus('saved');
         setLastSavedTime(new Date());
         setSaveStatus({
           type: 'success',
           message: json.isDatabaseConnected
-            ? 'Saved to Cloud Database (Instantly Live Globally)!'
-            : 'All changes saved and live!',
+            ? `Saved v${json.data?.version || data?.version} to Cloud Database (Live Globally)!`
+            : `Saved v${json.data?.version || data?.version} to Storage!`,
         });
         setRawJsonText(JSON.stringify(payload, null, 2));
         setTimeout(() => setSaveStatus({ type: '', message: '' }), 4000);

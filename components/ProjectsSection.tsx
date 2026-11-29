@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Project } from '@/types/content';
 import { ExternalLink, Github, Sparkles, FolderGit2, X, Box, ArrowRight } from 'lucide-react';
@@ -22,6 +23,11 @@ export function ProjectsSection({
 }: ProjectsSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Lock body scroll and listen for Escape key when project modal is open
   useEffect(() => {
@@ -249,10 +255,10 @@ export function ProjectsSection({
         </div>
       </div>
 
-      {/* Modal for In-Depth Project View */}
-      {activeModalProject && (
+      {/* Modal for In-Depth Project View (Portaled directly to document.body to prevent parent transform clipping) */}
+      {mounted && activeModalProject && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
           onClick={() => setActiveModalProject(null)}
           role="presentation"
         >
@@ -260,13 +266,13 @@ export function ProjectsSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="relative w-full max-w-2xl bg-zinc-900 border border-white/15 rounded-3xl p-6 md:p-8 shadow-2xl text-left max-h-[88vh] overflow-y-auto"
+            className="relative w-full max-w-2xl bg-zinc-900 border border-white/15 rounded-3xl p-6 md:p-8 shadow-2xl text-left max-h-[90vh] overflow-y-auto z-10"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={() => setActiveModalProject(null)}
-              className="absolute top-5 right-5 z-10 p-2 rounded-full text-zinc-400 hover:text-white bg-black/60 hover:bg-white/10 backdrop-blur-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-              aria-label="Close Modal"
+              className="absolute top-5 right-5 z-20 p-2.5 rounded-full text-zinc-400 hover:text-white bg-black/70 hover:bg-white/15 backdrop-blur-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 cursor-pointer"
+              aria-label="Close Project Details"
             >
               <X className="w-5 h-5" />
             </button>
@@ -366,7 +372,8 @@ export function ProjectsSection({
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </section>
   );

@@ -16,6 +16,7 @@ export function AnimateIn({
   direction = 'up',
 }: AnimateInProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [animationDone, setAnimationDone] = useState(false);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -23,14 +24,20 @@ export function AnimateIn({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       setIsVisible(true);
+      setAnimationDone(true);
       return;
     }
+
+    let doneTimer: NodeJS.Timeout | null = null;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
+            doneTimer = setTimeout(() => {
+              setAnimationDone(true);
+            }, 800 + delay);
             if (domRef.current) observer.unobserve(domRef.current);
           }
         });
@@ -46,14 +53,18 @@ export function AnimateIn({
 
     return () => {
       if (current) observer.unobserve(current);
+      if (doneTimer) clearTimeout(doneTimer);
     };
-  }, []);
+  }, [delay]);
 
   const getTransform = () => {
     if (!isVisible) {
       if (direction === 'up') return 'translate-y-4 opacity-0';
       if (direction === 'down') return '-translate-y-4 opacity-0';
       return 'opacity-0';
+    }
+    if (animationDone) {
+      return 'opacity-100';
     }
     return 'translate-y-0 opacity-100';
   };
@@ -62,7 +73,7 @@ export function AnimateIn({
     <div
       ref={domRef}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transform-gpu transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`${animationDone ? '' : 'transform-gpu'} transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isVisible ? 'will-change-auto' : 'will-change-[transform,opacity]'
       } ${getTransform()} ${className}`}
     >
