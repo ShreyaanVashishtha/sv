@@ -1675,8 +1675,9 @@ export default function AdminPage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-sm font-bold tracking-tight text-white">SV7 Admin</h1>
-              <span className="text-[10px] font-mono text-zinc-400 bg-zinc-800/80 px-2 py-0.5 rounded-full border border-white/5">
-                v{data.version || 1}
+              <span className="text-[10px] font-mono text-zinc-300 bg-zinc-800/80 px-2.5 py-0.5 rounded-full border border-white/10 font-semibold flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                v{String(data.version || '2.1.0').replace(/^v/i, '')}
               </span>
               {isDatabaseConnected ? (
                 <span className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
@@ -2025,7 +2026,7 @@ export default function AdminPage() {
                       <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                       <span>SV7 System Online</span>
                       <span className="text-zinc-600">&bull;</span>
-                      <span className="text-zinc-400">Content Version #{data.version || 1}</span>
+                      <span className="text-zinc-300 font-mono font-medium">Content Version #v{String(data.version || '2.1.0').replace(/^v/i, '')}</span>
                     </div>
                     <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                       Mission Control & Overview
@@ -8550,7 +8551,7 @@ export default function AdminPage() {
               </div>
 
               {/* INPUT FIELDS */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-mono text-zinc-400 mb-1 uppercase">
                     Site Brand Name
@@ -8569,6 +8570,27 @@ export default function AdminPage() {
                   />
                   <span className="text-[11px] text-zinc-500 mt-0.5 block">
                     Displays in title template and Knowledge Graph
+                  </span>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1 uppercase">
+                    Semantic Release Version
+                  </label>
+                  <input
+                    type="text"
+                    value={String(data.version || '2.1.0').replace(/^v/i, '')}
+                    onChange={(e) =>
+                      setData({
+                        ...data,
+                        version: e.target.value.trim(),
+                      })
+                    }
+                    className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-white/10 text-sm text-white font-mono"
+                    placeholder="2.1.0"
+                  />
+                  <span className="text-[11px] text-zinc-500 mt-0.5 block">
+                    SemVer release tag (Major.Minor.Patch)
                   </span>
                 </div>
 

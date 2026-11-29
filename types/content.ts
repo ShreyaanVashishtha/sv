@@ -386,7 +386,8 @@ export interface CADSettings {
 }
 
 export interface WebsiteData {
-  version?: number;
+  version?: string | number;
+  updatedAt?: number;
   profile: Profile;
   socials: Social[];
   projects: Project[];

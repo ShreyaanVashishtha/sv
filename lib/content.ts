@@ -271,8 +271,29 @@ export const DEFAULT_MODELS: CADModelItem[] = [
   },
 ];
 
+export function incrementSemver(ver?: string | number): string {
+  if (!ver) return '2.1.0';
+  const str = String(ver).trim().replace(/^v/i, '');
+  if (/^\d{8,}$/.test(str)) {
+    return '2.1.0';
+  }
+  const parts = str.split('.').map((p) => parseInt(p, 10));
+  if (parts.length === 3 && parts.every((n) => !isNaN(n))) {
+    parts[2] += 1;
+    return parts.join('.');
+  }
+  if (parts.length === 2 && parts.every((n) => !isNaN(n))) {
+    return `${parts[0]}.${parts[1]}.1`;
+  }
+  if (parts.length === 1 && !isNaN(parts[0])) {
+    return `${parts[0]}.1.0`;
+  }
+  return '2.1.0';
+}
+
 const DEFAULT_CONTENT: WebsiteData = {
-  version: 1800000000001,
+  version: '2.1.0',
+  updatedAt: 1800000000050,
   profile: {
     name: 'Shreyaan Vashishtha',
     handle: 'shreyaanv',
@@ -316,10 +337,26 @@ const DEFAULT_CONTENT: WebsiteData = {
 };
 
 function mergeWithDefaults(parsed: any): WebsiteData {
+  const rawVersion = parsed?.version;
+  const cleanedVersion = (() => {
+    if (typeof rawVersion === 'string') {
+      const trimmed = rawVersion.trim().replace(/^v/i, '');
+      if (/^\d+\.\d+(\.\d+)?$/.test(trimmed)) {
+        return trimmed;
+      }
+    }
+    return '2.1.0';
+  })();
+
+  const updatedAt = typeof parsed?.updatedAt === 'number'
+    ? parsed.updatedAt
+    : (typeof rawVersion === 'number' && rawVersion > 1000000000 ? rawVersion : Date.now());
+
   return {
     ...DEFAULT_CONTENT,
     ...(parsed || {}),
-    version: parsed?.version || DEFAULT_CONTENT.version || 0,
+    version: cleanedVersion,
+    updatedAt,
     profile: {
       ...DEFAULT_CONTENT.profile,
       ...(parsed?.profile || {}),
@@ -427,22 +464,24 @@ export async function getContent(): Promise<WebsiteData> {
 
     const diskParsed = fileContents.trim() ? JSON.parse(fileContents) : DEFAULT_CONTENT;
     const diskData = mergeWithDefaults(diskParsed);
-    const diskVersion = diskData.version || 0;
+    const diskTime = diskData.updatedAt || 0;
 
     // 3. Check Cloud Database (Vercel KV / Upstash Redis) if available
     if (redis) {
       try {
         const remote = await redis.get<WebsiteData>(REDIS_CONTENT_KEY);
         if (remote && remote.profile) {
-          const remoteVersion = remote.version || 0;
+          const remoteTime = typeof remote.updatedAt === 'number'
+            ? remote.updatedAt
+            : (typeof remote.version === 'number' && remote.version > 1000000000 ? remote.version : 0);
           // If remote in Redis is at least as fresh as disk, use remote
-          if (remoteVersion >= diskVersion) {
+          if (remoteTime >= diskTime) {
             const merged = mergeWithDefaults(remote);
             globalThis.__sv7_content_cache = merged;
             return merged;
           }
           // If diskData is newer (e.g. newly deployed code updates), auto-sync Redis!
-          console.log(`[ContentSync] Auto-updating Redis from disk (v${diskVersion} > v${remoteVersion})`);
+          console.log(`[ContentSync] Auto-updating Redis from disk (v${diskData.version} [${diskTime}] > v${remote.version} [${remoteTime}])`);
           await redis.set(REDIS_CONTENT_KEY, diskData);
         } else {
           // Redis was empty, seed with diskData
@@ -463,7 +502,8 @@ export async function getContent(): Promise<WebsiteData> {
 
 export async function saveContent(data: WebsiteData): Promise<boolean> {
   try {
-    data.version = Math.max(Date.now(), (data.version || 0) + 1);
+    data.updatedAt = Math.max(Date.now(), (data.updatedAt || 0) + 1);
+    data.version = incrementSemver(data.version);
 
     // Sanitize passkey: ensure 'admin' is never stored
     if (
