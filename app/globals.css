@@ -12,7 +12,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 :root {
@@ -31,7 +31,7 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Apple-inspired subtle noise & lighting effects */
@@ -134,21 +134,18 @@ body {
   animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Fluid Route & Page Transitions */
+/* Fluid Route & Page Transitions (opacity-only so position:fixed and position:sticky never break) */
 @keyframes pageEnter {
   0% {
     opacity: 0;
-    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
 .page-transition {
-  animation: pageEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: transform, opacity;
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes routeProgress {
