@@ -25,8 +25,8 @@ export function BetaFooter({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10 py-10 relative">
-      <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-zinc-400">
+    <footer className="border-t border-white/15 bg-[#0b0b0e]/60 backdrop-blur-lg py-10 relative">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-zinc-300">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
             <span className="font-bold text-white">{siteName}</span>

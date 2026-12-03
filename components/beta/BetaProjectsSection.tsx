@@ -14,6 +14,190 @@ interface BetaProjectsSectionProps {
   showImages?: boolean;
 }
 
+function FoilProjectCard({
+  project,
+  index,
+  isWide,
+  showImages,
+  onSelect,
+}: {
+  project: Project;
+  index: number;
+  isWide: boolean;
+  showImages: boolean;
+  onSelect: (p: Project) => void;
+}) {
+  const [tilt, setTilt] = useState<{ rx: number; ry: number; mx: string; my: string }>({
+    rx: 0,
+    ry: 0,
+    mx: '50%',
+    my: '50%',
+  });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = x / rect.width;
+    const py = y / rect.height;
+    const ry = (px - 0.5) * 6;
+    const rx = (0.5 - py) * 6;
+    setTilt({
+      rx,
+      ry,
+      mx: `${(px * 100).toFixed(1)}%`,
+      my: `${(py * 100).toFixed(1)}%`,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setTilt({ rx: 0, ry: 0, mx: '50%', my: '50%' });
+  };
+
+  const serial = `0${index + 1}`.slice(-2);
+
+  return (
+    <div
+      onClick={() => onSelect(project)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(project);
+        }
+      }}
+      style={
+        {
+          '--mx': tilt.mx,
+          '--my': tilt.my,
+          transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        } as React.CSSProperties
+      }
+      className={`beta-foil-card group rounded-[2rem] overflow-hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7af0f8] ${
+        isWide ? 'md:col-span-2 grid grid-cols-1 lg:grid-cols-12' : 'flex flex-col justify-between'
+      }`}
+    >
+      {/* Thumbnail with Optical Halation */}
+      {showImages && project.imageUrl && (
+        <div
+          className={`beta-media-halation relative bg-[#0a0a0d] ${
+            isWide ? 'lg:col-span-6 aspect-[16/10] lg:aspect-auto lg:min-h-[320px]' : 'aspect-[16/9] w-full'
+          }`}
+        >
+          <img
+            src={project.imageUrl}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute top-4 left-4 z-10 flex items-center gap-2">
+            <span className="px-2.5 py-1 rounded-full bg-[#0e0e11]/85 border border-white/25 backdrop-blur-md text-[10px] font-mono font-bold tracking-widest text-white">
+              #{serial}
+            </span>
+            {project.featured && (
+              <span className="px-2.5 py-1 rounded-full bg-[#0e0e11]/85 border border-[#7af0f8]/40 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-[#7af0f8]">
+                Featured
+              </span>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Card Body */}
+      <div
+        className={`relative z-10 p-6 md:p-7 flex flex-col justify-between space-y-5 ${
+          isWide ? (showImages && project.imageUrl ? 'lg:col-span-6' : 'lg:col-span-12') : 'flex-1'
+        }`}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2 mb-2.5">
+            <span className="text-[11px] font-mono uppercase tracking-widest text-[#7af0f8]">
+              {project.category || 'Engineering'}
+            </span>
+            {(!showImages || !project.imageUrl) && (
+              <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-mono text-white">
+                #{serial}
+              </span>
+            )}
+          </div>
+
+          <h3
+            className={`font-bold text-white tracking-tight group-hover:text-[#7af0f8] transition-colors ${
+              isWide ? 'text-xl sm:text-2xl md:text-3xl' : 'text-lg md:text-xl'
+            }`}
+          >
+            {project.title}
+          </h3>
+
+          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed mt-2.5">
+            {project.description}
+          </p>
+        </div>
+
+        <div className="space-y-4">
+          {Array.isArray(project.tags) && project.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.slice(0, isWide ? 7 : 5).map((tag, tIdx) => (
+                <span
+                  key={tIdx}
+                  className="text-[11px] font-mono text-zinc-200 bg-white/[0.06] px-2.5 py-1 rounded-full border border-white/10"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="flex items-center justify-between pt-3.5 border-t border-white/10 text-xs">
+            <span className="text-white flex items-center gap-1.5 font-semibold">
+              <span>Inspect Architecture &amp; Specs</span>
+              <ArrowRight className="w-3.5 h-3.5 text-[#f06d5b] transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
+
+            <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="p-2 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+                  title="Source Code"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+              )}
+              {project.demoUrl && (
+                project.demoUrl.startsWith('/') ? (
+                  <Link
+                    href={project.demoUrl}
+                    className="p-2 rounded-full text-[#7af0f8] hover:bg-white/10 transition-colors"
+                    title="Interactive 3D CAD Lab"
+                  >
+                    <Box className="w-4 h-4" />
+                  </Link>
+                ) : (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-2 rounded-full text-zinc-300 hover:text-white hover:bg-white/10 transition-colors"
+                    title="External Link"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function BetaProjectsSection({
   projects = [],
   eyebrow = 'Selected Works',
@@ -62,22 +246,27 @@ export function BetaProjectsSection({
       : safeProjects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="projects" className="py-14 md:py-16 border-t border-white/10 relative">
-      <div className="max-w-5xl mx-auto px-6">
-        {/* Section Header */}
-        <div className="mb-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#7af0f8] uppercase tracking-widest mb-2">
-            <FolderGit2 className="w-4 h-4" />
-            <span>{eyebrow}</span>
+    <section id="projects" className="py-16 md:py-20 border-t border-white/10 relative">
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs font-mono text-[#7af0f8] uppercase tracking-widest mb-2">
+              <FolderGit2 className="w-4 h-4" />
+              <span>{eyebrow}</span>
+            </div>
+            <h2 className="beta-display beta-chromatic-text text-4xl sm:text-5xl md:text-6xl text-white">
+              {title}
+            </h2>
+            {subtitle && (
+              <p className="text-xs md:text-sm text-zinc-300 mt-2.5 max-w-2xl leading-relaxed">
+                {subtitle}
+              </p>
+            )}
           </div>
-          <h2 className="beta-display beta-chromatic-text text-3xl sm:text-4xl md:text-5xl text-white">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-xs md:text-sm text-zinc-400 mt-2.5 max-w-2xl leading-relaxed">
-              {subtitle}
-            </p>
-          )}
+
+          <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-400 shrink-0">
+            {filteredProjects.length} System Cards // Hover to Tilt
+          </span>
         </div>
 
         {/* Category Filter Pills */}
@@ -100,7 +289,7 @@ export function BetaProjectsSection({
                   className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 ${
                     isSelected
                       ? 'beta-pill-primary'
-                      : 'beta-pill-halo text-zinc-300 hover:text-white'
+                      : 'beta-pill-halo text-zinc-200 hover:text-white'
                   }`}
                 >
                   <span>{cat}</span>
@@ -117,117 +306,17 @@ export function BetaProjectsSection({
           </div>
         )}
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {/* Collector Foil Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredProjects.map((project, idx) => (
-            <div
+            <FoilProjectCard
               key={project.id || idx}
-              onClick={() => setActiveModalProject(project)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveModalProject(project);
-                }
-              }}
-              className="beta-card group rounded-3xl overflow-hidden flex flex-col justify-between cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7af0f8]"
-            >
-              {/* Optional Thumbnail with Optical Halation */}
-              {showImages && project.imageUrl && (
-                <div className="beta-media-halation relative aspect-[16/9] w-full bg-[#0a0a0d]">
-                  <img
-                    src={project.imageUrl}
-                    alt={project.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  {project.featured && (
-                    <span className="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-[#0e0e11]/80 border border-white/20 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-[#7af0f8]">
-                      Featured
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#8e9bff]">
-                      {project.category || 'Engineering'}
-                    </span>
-                    {!showImages && project.featured && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full beta-badge-prism text-[#7af0f8]">
-                        Featured
-                      </span>
-                    )}
-                  </div>
-
-                  <h3 className="text-lg md:text-xl font-bold text-white tracking-tight group-hover:text-[#7af0f8] transition-colors">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mt-2">
-                    {project.description}
-                  </p>
-                </div>
-
-                {Array.isArray(project.tags) && project.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tags.slice(0, 5).map((tag, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="text-[11px] font-mono text-zinc-300 bg-white/[0.04] px-2.5 py-0.5 rounded-full border border-white/10"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                {/* Card Footer */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/10 text-xs">
-                  <span className="text-zinc-300 group-hover:text-white flex items-center gap-1.5 font-semibold transition-colors">
-                    <span>Architecture &amp; Specs</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-[#f06d5b] transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-
-                  <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-                    {project.githubUrl && (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
-                        title="Source Code"
-                      >
-                        <Github className="w-4 h-4" />
-                      </a>
-                    )}
-                    {project.demoUrl && (
-                      project.demoUrl.startsWith('/') ? (
-                        <Link
-                          href={project.demoUrl}
-                          className="p-1.5 rounded-full text-[#7af0f8] hover:bg-white/10 transition-colors"
-                          title="Interactive 3D CAD Lab"
-                        >
-                          <Box className="w-4 h-4" />
-                        </Link>
-                      ) : (
-                        <a
-                          href={project.demoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
-                          title="External Link"
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
-                      )
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
+              project={project}
+              index={idx}
+              isWide={idx === 0 && filteredProjects.length > 2}
+              showImages={showImages}
+              onSelect={setActiveModalProject}
+            />
           ))}
         </div>
       </div>
@@ -246,20 +335,20 @@ export function BetaProjectsSection({
               role="dialog"
               aria-modal="true"
               aria-labelledby="beta-project-modal-title"
-              className="relative w-full max-w-2xl rounded-3xl bg-[#141418] border border-white/20 p-6 md:p-8 shadow-[0_0_50px_-10px_rgba(142,155,255,0.35)] text-left max-h-[90vh] overflow-y-auto z-10 my-auto animate-fadeIn"
+              className="relative w-full max-w-2xl rounded-3xl bg-[#121218] border border-white/25 p-6 md:p-8 shadow-[0_0_60px_-10px_rgba(122,240,248,0.4)] text-left max-h-[90vh] overflow-y-auto z-10 my-auto animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setActiveModalProject(null)}
-                className="absolute top-5 right-5 z-20 p-2.5 rounded-full text-zinc-300 hover:text-white bg-black/70 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer"
+                className="absolute top-5 right-5 z-20 p-2.5 rounded-full text-zinc-300 hover:text-white bg-black/75 hover:bg-white/15 border border-white/20 transition-colors cursor-pointer"
                 aria-label="Close Project Details"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {showImages && activeModalProject.imageUrl && (
-                <div className="beta-media-halation relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#0a0a0d] mb-6 border border-white/10 shadow-lg">
+                <div className="beta-media-halation relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-[#0a0a0d] mb-6 border border-white/15 shadow-lg">
                   <img
                     src={activeModalProject.imageUrl}
                     alt={activeModalProject.title}
@@ -290,7 +379,7 @@ export function BetaProjectsSection({
               </p>
 
               {activeModalProject.longDescription && (
-                <div className="p-5 rounded-2xl bg-black/45 border border-white/10 mb-6 text-xs md:text-sm text-zinc-300 leading-relaxed font-mono whitespace-pre-line">
+                <div className="p-5 rounded-2xl bg-black/50 border border-white/10 mb-6 text-xs md:text-sm text-zinc-200 leading-relaxed font-mono whitespace-pre-line">
                   <span className="text-[#8e9bff] font-semibold block mb-2 font-sans text-xs uppercase tracking-wider">
                     Architecture &amp; Engineering Notes
                   </span>
@@ -307,7 +396,7 @@ export function BetaProjectsSection({
                     {activeModalProject.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="text-xs font-mono text-white bg-white/[0.06] px-3 py-1 rounded-full border border-white/10"
+                        className="text-xs font-mono text-white bg-white/[0.08] px-3 py-1 rounded-full border border-white/15"
                       >
                         {tag}
                       </span>

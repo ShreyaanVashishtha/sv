@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { Barlow_Condensed, Plus_Jakarta_Sans } from 'next/font/google';
+import { BetaIridescentField } from '@/components/beta/BetaIridescentField';
+import { BetaFilmGrain } from '@/components/beta/BetaFilmGrain';
 import './beta.css';
 
 const barlowCondensed = Barlow_Condensed({
@@ -36,8 +38,12 @@ export default function BetaLayout({
     <div
       className={`${barlowCondensed.variable} ${plusJakartaSans.variable} beta-root relative min-h-screen overflow-x-hidden selection:bg-[#7af0f8] selection:text-[#0e0e11]`}
     >
-      {/* Persistent subtle analog film grain texture */}
-      <div aria-hidden="true" className="fixed inset-0 z-[1] beta-grain-overlay" />
+      {/* Full-viewport interactive cursor-reactive iridescent + topographic field */}
+      <BetaIridescentField />
+
+      {/* Crisp tactile analog film grain overlay across entire site */}
+      <BetaFilmGrain />
+
       <div className="relative z-10">{children}</div>
     </div>
   );

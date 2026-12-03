@@ -141,17 +141,17 @@ export function BetaContactSection({
   };
 
   return (
-    <section id="contact" className="py-14 md:py-20 border-t border-white/10 relative">
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="contact" className="py-16 md:py-20 border-t border-white/10 relative">
+      <div className="max-w-6xl mx-auto px-6">
         <div className="mb-10">
           <div className="inline-flex items-center gap-2 text-xs font-mono text-[#7af0f8] uppercase tracking-widest mb-2">
             <MessageSquare className="w-4 h-4" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="beta-display beta-chromatic-text text-3xl sm:text-4xl md:text-5xl text-white">
+          <h2 className="beta-display beta-chromatic-text text-4xl sm:text-6xl md:text-7xl text-white">
             {title}
           </h2>
-          <p className="text-xs md:text-sm text-zinc-400 mt-2.5 max-w-2xl leading-relaxed">
+          <p className="text-xs md:text-sm text-zinc-300 mt-3 max-w-2xl leading-relaxed">
             {subtitle ||
               contactMessage ||
               'Interested in mechanical engineering internships, Astrix projects, or technical collaboration? Reach out directly.'}
