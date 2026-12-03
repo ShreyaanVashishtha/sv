@@ -6,12 +6,12 @@ import Link from 'next/link';
 import { Project } from '@/types/content';
 import { X, Box, ExternalLink, Github } from 'lucide-react';
 
-interface WrappedModalProps {
+interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
 
-export function WrappedModal({ project, onClose }: WrappedModalProps) {
+export function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -43,21 +43,21 @@ export function WrappedModal({ project, onClose }: WrappedModalProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="wrapped-modal-title"
+        aria-labelledby="beta-project-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl rounded-3xl bg-[#141418] border border-white/20 p-6 md:p-8 shadow-[0_0_60px_-10px_rgba(125,242,248,0.35)] text-left max-h-[90vh] overflow-y-auto text-white wrapped-chapter-enter"
+        className="relative w-full max-w-2xl rounded-3xl bg-[#131318] border border-white/25 p-6 md:p-8 shadow-[0_0_70px_-10px_rgba(125,242,248,0.42)] text-left max-h-[90vh] overflow-y-auto text-white modal-bloom-in"
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-black/70 hover:bg-white/15 border border-white/20 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+          className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-black/75 hover:bg-white/15 border border-white/25 text-zinc-200 hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {project.imageUrl && (
-          <div className="wrapped-photo-bloom relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-black mb-6 border border-white/15">
+          <div className="photo-halation relative aspect-[16/9] w-full rounded-2xl overflow-hidden bg-black mb-6 border border-white/15">
             <img
               src={project.imageUrl}
               alt={project.title}
@@ -76,7 +76,10 @@ export function WrappedModal({ project, onClose }: WrappedModalProps) {
           )}
         </div>
 
-        <h3 id="wrapped-modal-title" className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight">
+        <h3
+          id="beta-project-modal-title"
+          className="text-2xl md:text-3xl font-bold text-white mb-3 tracking-tight"
+        >
           {project.title}
         </h3>
 
@@ -87,7 +90,7 @@ export function WrappedModal({ project, onClose }: WrappedModalProps) {
         {project.longDescription && (
           <div className="p-5 rounded-2xl bg-black/50 border border-white/10 mb-6 text-xs md:text-sm text-zinc-200 leading-relaxed font-mono whitespace-pre-line">
             <span className="text-[#8f9cff] font-semibold block mb-2 font-sans text-xs uppercase tracking-wider">
-              Engineering Notes
+              Architecture &amp; Engineering Notes
             </span>
             {project.longDescription}
           </div>
@@ -111,7 +114,7 @@ export function WrappedModal({ project, onClose }: WrappedModalProps) {
             project.demoUrl.startsWith('/') ? (
               <Link
                 href={project.demoUrl}
-                className="wrapped-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs"
+                className="pill-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs"
               >
                 <Box className="w-4 h-4" />
                 <span>Open 3D CAD Lab</span>
@@ -121,7 +124,7 @@ export function WrappedModal({ project, onClose }: WrappedModalProps) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="wrapped-btn-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs"
+                className="pill-primary inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs"
               >
                 <span>
                   {project.demoUrl.includes('linkedin.com') ? 'View on LinkedIn' : 'Open Link'}
@@ -135,7 +138,7 @@ export function WrappedModal({ project, onClose }: WrappedModalProps) {
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="wrapped-btn-halo inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs"
+              className="pill-halo inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs"
             >
               <Github className="w-3.5 h-3.5" />
               <span>Repository</span>
