@@ -1,9 +1,9 @@
 import { getContent } from '@/lib/content';
-import { BetaZineClient } from '@/components/beta/BetaZineClient';
+import { WrappedExperience } from '@/components/beta/WrappedExperience';
 
 export const dynamic = 'force-dynamic';
 
 export default async function BetaHomePage() {
   const data = await getContent();
-  return <BetaZineClient data={data} />;
+  return <WrappedExperience data={data} />;
 }

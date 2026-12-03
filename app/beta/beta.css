@@ -1,217 +1,197 @@
-/* Neo-Brutalist Editorial x Tactile Zine Design System for sv7.dev/beta */
+/* Spotify 2026 Wrapped Inspired Design System for sv7.dev/beta */
 
-.beta-zine-root {
-  --bg-dark-primary: #09090b;
-  --bg-dark-elevated: #121215;
-  --bg-dark-hover: #1c1c21;
-  --bg-light-canvas: #f6f6f6;
-  --bg-light-card: #ffffff;
-  --border-dark-subtle: rgba(255, 255, 255, 0.12);
-  --border-light-subtle: rgba(17, 17, 17, 0.1);
+.wrapped-root {
+  --w-obsidian: #121215;
+  --w-cream: #efece3;
+  --w-coral: #f16e5a;
+  --w-cyan: #7df2f8;
+  --w-periwinkle: #8f9cff;
+  --w-violet: #b680f5;
+  --w-lime: #bde875;
+  --w-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
-  --accent-lime: #c4f82a;
-  --accent-coral: #ff4f38;
-  --accent-cobalt: #2e5bff;
-  --accent-receipt: #f7f5ee;
-  --accent-lilac: #c792ea;
-
-  --text-on-dark-primary: #ffffff;
-  --text-on-dark-muted: #a1a1aa;
-  --text-on-light-primary: #111111;
-  --text-on-light-muted: #52525b;
-
-  --ease-zine: cubic-bezier(0.22, 1, 0.36, 1);
-
-  background-color: var(--bg-dark-primary);
-  color: var(--text-on-dark-primary);
-  font-family: var(--font-zine-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--w-obsidian);
+  color: #f5f3ee;
+  font-family: var(--font-w-sans), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.font-zine-mono {
-  font-family: var(--font-zine-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-variant-numeric: tabular-nums;
+.font-w-display {
+  font-family: var(--font-w-display), 'Arial Black', Impact, sans-serif;
+  font-style: italic;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
 }
 
-/* Exact Typography Specs */
-.zine-h1 {
-  font-family: var(--font-zine-sans), sans-serif;
-  font-weight: 800;
-  font-size: clamp(3rem, 7.5vw, 6.75rem);
-  line-height: 0.94;
-  letter-spacing: -0.045em;
-  word-spacing: -0.04em;
+.font-w-mono {
+  font-family: var(--font-w-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-.zine-h2 {
-  font-family: var(--font-zine-sans), sans-serif;
-  font-weight: 800;
-  font-size: clamp(2rem, 4vw, 3.25rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+/* Reference 1: Dark solid ink letters surrounded by luminous cyan/coral/periwinkle chromatic aberration rim */
+.wrapped-title-dark-rim {
+  color: #141417;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.25);
+  text-shadow:
+    -2px -1px 2px rgba(125, 242, 248, 0.9),
+    2px 1px 2px rgba(241, 110, 90, 0.9),
+    0 0 28px rgba(143, 156, 255, 0.72),
+    0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
-.zine-h3-bento {
-  font-family: var(--font-zine-sans), sans-serif;
+/* Crisp light ink with optical cyan/coral RGB split for dark backgrounds */
+.wrapped-title-light-rim {
+  color: #f6f4ef;
+  text-shadow:
+    -2px 0 1px rgba(125, 242, 248, 0.75),
+    2px 0 1px rgba(241, 110, 90, 0.75),
+    0 0 26px rgba(143, 156, 255, 0.38);
+}
+
+/* Reference 1: Coral-to-Periwinkle Pill ("Host a party") */
+.wrapped-btn-primary {
+  background: linear-gradient(95deg, #f16e5a 0%, #c880f2 52%, #8d9dff 100%);
+  color: #131316;
   font-weight: 700;
-  font-size: clamp(1.35rem, 2vw, 1.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    -3px 0 22px -4px rgba(241, 110, 90, 0.45),
+    3px 0 22px -4px rgba(141, 157, 255, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: transform 240ms var(--w-ease), box-shadow 240ms ease, filter 240ms ease;
 }
 
-.zine-h3-feed {
-  font-family: var(--font-zine-sans), sans-serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
+.wrapped-btn-primary:hover {
+  transform: translateY(-1.5px) scale(1.02);
+  filter: brightness(1.05);
+  box-shadow:
+    -4px 0 28px -2px rgba(241, 110, 90, 0.65),
+    4px 0 28px -2px rgba(125, 242, 248, 0.62),
+    0 14px 32px -8px rgba(141, 157, 255, 0.52);
 }
 
-.zine-lead {
-  font-size: 1.125rem;
-  line-height: 1.55;
-  max-width: 62ch;
+.wrapped-btn-primary:active {
+  transform: scale(0.98);
 }
 
-/* Subtle SVG fractal noise overlay (opacity 0.03) over dark #09090b sections */
-.zine-noise-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  opacity: 0.03;
-  pointer-events: none;
+/* Reference 1: Dark Surface Pill with Chromatic Halo Ring ("Your parties") */
+.wrapped-btn-halo {
+  background: rgba(20, 20, 24, 0.92);
+  color: #f6f4ef;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow:
+    -2px -1px 14px -2px rgba(241, 110, 90, 0.42),
+    2px 1px 14px -2px rgba(125, 242, 248, 0.42),
+    0 0 20px -4px rgba(143, 156, 255, 0.35);
+  transition: transform 240ms var(--w-ease), box-shadow 240ms ease, background-color 240ms ease, border-color 240ms ease;
 }
 
-/* Scroll-Snap Carousel utilities (Mobile/Tablet < 1024px) */
-.zine-snap-carousel {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
+.wrapped-btn-halo:hover {
+  transform: translateY(-1.5px);
+  background: rgba(28, 28, 34, 0.96);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    -4px -1px 18px -1px rgba(241, 110, 90, 0.62),
+    4px 1px 18px -1px rgba(125, 242, 248, 0.62),
+    0 0 26px -2px rgba(143, 156, 255, 0.48);
 }
 
-.zine-snap-carousel::-webkit-scrollbar {
-  display: none;
+.wrapped-btn-halo:active {
+  transform: scale(0.98);
 }
 
-/* Animated left-to-right 2px headline underline on Light Editorial Feed */
-.zine-underline-link {
-  position: relative;
-  display: inline;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0% 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 2px;
-  transition: background-size 320ms var(--ease-zine);
+/* Tactile Glass Plate */
+.wrapped-glass {
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(22px) saturate(1.18);
+  -webkit-backdrop-filter: blur(22px) saturate(1.18);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.group:hover .zine-underline-link {
-  background-size: 100% 2px;
+/* Reference 2 Cream Glass Plate */
+.wrapped-cream-card {
+  background: rgba(246, 243, 236, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(18, 18, 21, 0.14);
+  color: #141417;
+  box-shadow:
+    -8px 0 36px -12px rgba(125, 242, 248, 0.42),
+    8px 0 36px -12px rgba(241, 110, 90, 0.42),
+    0 24px 48px -16px rgba(0, 0, 0, 0.18);
 }
 
-/* Bento card internal SVG zoom & arrow shift */
-.zine-bento-svg {
-  transition: transform 400ms var(--ease-zine);
-}
-
-.group:hover .zine-bento-svg {
-  transform: scale(1.04);
-}
-
-.zine-arrow-right {
-  transition: transform 250ms var(--ease-zine);
-}
-
-.group:hover .zine-arrow-right {
-  transform: translateX(4px);
-}
-
-.zine-arrow-diag {
-  transition: transform 250ms var(--ease-zine);
-}
-
-.group:hover .zine-arrow-diag,
-.zine-cta-primary:hover .zine-arrow-diag {
-  transform: translate(3px, -3px);
-}
-
-/* 3-bar equalizer loop for persistent floating drawer */
-@keyframes zineEq {
-  0%, 100% {
-    transform: scaleY(0.32);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.zine-eq-bar {
-  transform-origin: bottom;
-  animation: zineEq 0.9s ease-in-out infinite;
-}
-
-.zine-eq-bar-2 {
-  animation-delay: 0.22s;
-  animation-duration: 0.72s;
-}
-
-.zine-eq-bar-3 {
-  animation-delay: 0.44s;
-  animation-duration: 1.05s;
-}
-
-/* Scroll Reveal with snappy Spotify-style deceleration */
-@keyframes zineEnter {
-  from {
+/* Chapter Slide Kinetic Entrance */
+@keyframes wrappedChapterIn {
+  0% {
     opacity: 0;
-    transform: translate3d(0, 22px, 0);
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    filter: blur(6px);
   }
-  to {
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.wrapped-chapter-enter {
+  animation: wrappedChapterIn 440ms var(--w-ease) both;
+}
+
+@keyframes wrappedStaggerUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }
 
-.zine-reveal {
-  opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  transition:
-    opacity 400ms var(--ease-zine),
-    transform 400ms var(--ease-zine);
+.wrapped-stagger-1 {
+  animation: wrappedStaggerUp 420ms var(--w-ease) 60ms both;
+}
+.wrapped-stagger-2 {
+  animation: wrappedStaggerUp 420ms var(--w-ease) 130ms both;
+}
+.wrapped-stagger-3 {
+  animation: wrappedStaggerUp 420ms var(--w-ease) 200ms both;
+}
+.wrapped-stagger-4 {
+  animation: wrappedStaggerUp 420ms var(--w-ease) 270ms both;
 }
 
-.zine-reveal.is-inview {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+/* Reference 2 Optical Bloom + Prism Lens Vignette on Photos */
+.wrapped-photo-bloom {
+  position: relative;
+  overflow: hidden;
 }
 
-/* Mega-menu reveal animation */
-@keyframes zineDrawerIn {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.zine-drawer-in {
-  animation: zineDrawerIn 240ms var(--ease-zine) both;
+.wrapped-photo-bloom::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(125, 242, 248, 0.28) 0%, transparent 56%),
+    radial-gradient(circle at 82% 75%, rgba(241, 110, 90, 0.32) 0%, transparent 56%),
+    linear-gradient(to top, rgba(16, 16, 20, 0.88) 0%, transparent 60%);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .zine-eq-bar,
-  .zine-eq-bar-2,
-  .zine-eq-bar-3,
-  .zine-drawer-in {
+  .wrapped-chapter-enter,
+  .wrapped-stagger-1,
+  .wrapped-stagger-2,
+  .wrapped-stagger-3,
+  .wrapped-stagger-4 {
     animation: none !important;
-  }
-  .zine-reveal,
-  .zine-bento-svg,
-  .zine-underline-link,
-  .zine-arrow-right,
-  .zine-arrow-diag {
-    transition: none !important;
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
   }
 }

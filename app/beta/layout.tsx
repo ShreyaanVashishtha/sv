@@ -1,25 +1,33 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Barlow_Condensed, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './beta.css';
+
+const barlowCondensed = Barlow_Condensed({
+  weight: ['700', '800', '900'],
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-w-display',
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-zine-sans',
+  variable: '--font-w-sans',
 });
 
 const jetBrainsMono = JetBrains_Mono({
   weight: ['400', '500', '700'],
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-zine-mono',
+  variable: '--font-w-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'Beta — Shreyaan Vashishtha | sv7.dev',
+  title: '2026 Wrapped Beta — Shreyaan Vashishtha | sv7.dev',
   description:
-    'Editorial & Systems Beta of sv7.dev — Mechanical & Aerospace Engineering portfolio of Shreyaan Vashishtha.',
+    'Interactive 2026 Wrapped edition of Shreyaan Vashishtha’s mechanical & aerospace engineering portfolio.',
   robots: {
     index: false,
     follow: true,
@@ -33,7 +41,7 @@ export default function BetaLayout({
 }) {
   return (
     <div
-      className={`${plusJakartaSans.variable} ${jetBrainsMono.variable} beta-zine-root relative min-h-screen overflow-x-clip selection:bg-[#C4F82A] selection:text-[#111111]`}
+      className={`${barlowCondensed.variable} ${plusJakartaSans.variable} ${jetBrainsMono.variable} wrapped-root relative min-h-[100dvh] overflow-x-clip selection:bg-[#7df2f8] selection:text-[#121215]`}
     >
       {children}
     </div>
