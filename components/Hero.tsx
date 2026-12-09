@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Profile, Social, HeroSettings, ContactSettings } from '@/types/content';
 import { copyToClipboard } from '@/lib/clipboard';
+import { HERO_SHOWCASE_STICKERS } from '@/lib/stickers';
 import {
   ArrowDown,
   Check,
@@ -96,41 +97,65 @@ export function Hero({
           </div>
         )}
 
-        {/* Hero Title & Optional Avatar */}
-        <div className="flex flex-col md:flex-row md:items-center gap-8 mb-4">
-          {showAvatar && (
-            <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl shrink-0 animate-hero-fade">
-              <img
-                src={avatarSrc}
-                alt={profile.name}
-                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-              />
-            </div>
-          )}
+        {/* Hero Title & Optional Avatar + Technical Asset Specimen Grid */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 mb-4">
+          <div className="flex flex-col md:flex-row md:items-center gap-8">
+            {showAvatar && (
+              <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-3xl overflow-hidden border-2 border-white/10 shadow-2xl shrink-0 animate-hero-fade">
+                <img
+                  src={avatarSrc}
+                  alt={profile.name}
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                />
+              </div>
+            )}
 
-          <div className="space-y-4 max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3 animate-hero-fade delay-100">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
-                {profile.name}
-              </h1>
-              {Boolean(profile.handle && profile.handle.trim()) && (
-                <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-zinc-400 font-mono text-xs border border-white/5 transition-colors hover:border-white/15">
-                  /{profile.handle.replace(/^\//, '')}
-                </span>
+            <div className="space-y-4 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-3 animate-hero-fade delay-100">
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white">
+                  {profile.name}
+                </h1>
+                {Boolean(profile.handle && profile.handle.trim()) && (
+                  <span className="px-2.5 py-1 rounded-md bg-zinc-800/80 text-zinc-400 font-mono text-xs border border-white/5 transition-colors hover:border-white/15">
+                    /{profile.handle.replace(/^\//, '')}
+                  </span>
+                )}
+              </div>
+
+              {profile.title && (
+                <p className="text-xl sm:text-2xl font-light text-zinc-300 leading-snug tracking-tight animate-hero-fade delay-200">
+                  {profile.title}
+                </p>
+              )}
+
+              {profile.tagline && (
+                <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal pt-1 max-w-2xl animate-hero-fade delay-300">
+                  {profile.tagline}
+                </p>
               )}
             </div>
+          </div>
 
-            {profile.title && (
-              <p className="text-xl sm:text-2xl font-light text-zinc-300 leading-snug tracking-tight animate-hero-fade delay-200">
-                {profile.title}
-              </p>
-            )}
-
-            {profile.tagline && (
-              <p className="text-sm sm:text-base md:text-lg text-zinc-400 leading-relaxed font-normal pt-1 max-w-2xl animate-hero-fade delay-300">
-                {profile.tagline}
-              </p>
-            )}
+          {/* Desktop Hardware & Systems Decal Cluster */}
+          <div className="hidden lg:grid grid-cols-2 gap-3 w-[244px] shrink-0 animate-hero-fade delay-300">
+            {HERO_SHOWCASE_STICKERS.map((sticker) => (
+              <a
+                key={sticker.label}
+                href={sticker.href || '#projects'}
+                className="group aspect-square rounded-2xl bg-zinc-900/45 border border-white/10 hover:border-white/25 hover:bg-zinc-900/75 hover:-translate-y-1 transition-all duration-300 backdrop-blur-sm p-2.5 flex flex-col items-center justify-between"
+              >
+                <div className="flex-1 flex items-center justify-center w-full overflow-hidden">
+                  <img
+                    src={sticker.src}
+                    alt={sticker.alt}
+                    className="w-16 h-16 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.85)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                  />
+                </div>
+                <span className="text-[9px] font-mono uppercase tracking-wider text-zinc-400 group-hover:text-white transition-colors truncate max-w-full">
+                  {sticker.label}
+                </span>
+              </a>
+            ))}
           </div>
         </div>
 

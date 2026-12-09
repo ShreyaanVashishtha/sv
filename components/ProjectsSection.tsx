@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Project } from '@/types/content';
+import { getProjectSticker } from '@/lib/stickers';
 import { ExternalLink, Github, Sparkles, FolderGit2, X, Box, ArrowRight } from 'lucide-react';
 
 interface ProjectsSectionProps {
@@ -125,46 +126,60 @@ export function ProjectsSection({
 
         {/* Project Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {filteredProjects.map((project) => (
-            <div
-              key={project.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => setActiveModalProject(project)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  setActiveModalProject(project);
-                }
-              }}
-              className="group relative rounded-2xl bg-zinc-900/40 border border-white/10 hover:border-white/25 overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-            >
-              <div>
-                {/* Project Visual Image Banner */}
-                {showImages && project.imageUrl && (
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 border-b border-white/5">
-                    <img
-                      src={project.imageUrl}
-                      alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent pointer-events-none" />
+          {filteredProjects.map((project) => {
+            const sticker = getProjectSticker(project);
 
-                    <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-                      <span className="text-[11px] font-mono text-zinc-300 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10">
-                        {project.category || 'General'}
-                      </span>
+            return (
+              <div
+                key={project.id}
+                role="button"
+                tabIndex={0}
+                onClick={() => setActiveModalProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveModalProject(project);
+                  }
+                }}
+                className="group relative rounded-2xl bg-zinc-900/40 border border-white/10 hover:border-white/25 overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              >
+                <div>
+                  {/* Project Visual Image Banner */}
+                  {showImages && project.imageUrl && (
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 border-b border-white/5">
+                      <img
+                        src={project.imageUrl}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent pointer-events-none" />
 
-                      {project.featured && (
-                        <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 backdrop-blur-md border border-amber-400/30 px-2.5 py-0.5 rounded-full">
-                          <Sparkles className="w-3 h-3 text-amber-400" />
-                          <span>Featured</span>
+                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                        <span className="text-[11px] font-mono text-zinc-300 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10">
+                          {project.category || 'General'}
                         </span>
+
+                        {project.featured && (
+                          <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 backdrop-blur-md border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+                            <Sparkles className="w-3 h-3 text-amber-400" />
+                            <span>Featured</span>
+                          </span>
+                        )}
+                      </div>
+
+                      {sticker && (
+                        <div className="absolute bottom-2.5 right-3 pointer-events-none z-10">
+                          <img
+                            src={sticker.src}
+                            alt={sticker.alt}
+                            className="w-20 h-20 object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out group-hover:scale-110 group-hover:-rotate-3"
+                            loading="lazy"
+                          />
+                        </div>
                       )}
                     </div>
-                  </div>
-                )}
+                  )}
 
                 <div className="p-5 sm:p-6">
                   {(!showImages || !project.imageUrl) && (
@@ -248,10 +263,11 @@ export function ProjectsSection({
                       )
                     )}
                   </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -285,6 +301,13 @@ export function ProjectsSection({
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent pointer-events-none" />
+                {getProjectSticker(activeModalProject) && (
+                  <img
+                    src={getProjectSticker(activeModalProject)!.src}
+                    alt={getProjectSticker(activeModalProject)!.alt}
+                    className="absolute bottom-3 right-3.5 w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.9)] pointer-events-none"
+                  />
+                )}
               </div>
             )}
 
