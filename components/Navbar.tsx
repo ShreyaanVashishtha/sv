@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Status, HeaderSettings } from '@/types/content';
-import { Menu, X, ArrowUpRight, Linkedin, Camera } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ArrowRight, Linkedin, Camera } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 
 interface NavbarProps {
@@ -191,9 +191,9 @@ export function Navbar({ status, siteName, cvUrl, headerSettings }: NavbarProps)
           : 'bg-transparent py-5'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+      <div className="ds-container flex items-center justify-between">
         {/* Brand / Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group rounded-xl ds-focus">
           <BrandLogo
             style={headerSettings?.logoStyle || 'classic'}
             badgeText={logoBadge}
@@ -205,15 +205,15 @@ export function Navbar({ status, siteName, cvUrl, headerSettings }: NavbarProps)
 
         {/* Desktop Navigation Links */}
         {navLinks.length > 0 && (
-          <nav className="hidden md:flex items-center gap-1 bg-zinc-900/60 p-1.5 rounded-full border border-white/10 backdrop-blur-md shadow-sm">
+          <nav className="hidden md:flex items-center gap-1 bg-zinc-900/75 p-1.5 rounded-full border border-white/[0.10] backdrop-blur-md shadow-sm">
             {navLinks.map((link) => {
               const target = resolveHref(link.href);
               const isActive = isLinkActive(link.href);
               const isInternalPage = target.startsWith('/') && !target.includes('#');
-              const linkClass = `px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+              const linkClass = `px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ds-focus ${
                 isActive
                   ? 'bg-white text-black font-semibold shadow-sm'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/5 active:scale-95'
+                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.06] active:scale-95'
               }`;
 
               if (isInternalPage) {
@@ -245,21 +245,25 @@ export function Navbar({ status, siteName, cvUrl, headerSettings }: NavbarProps)
               href={cvUrl || 'https://www.linkedin.com/in/shreyaanv/'}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition-all duration-200 bg-zinc-900/50 hover:bg-zinc-800/80 active:scale-95"
+              className="group flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white px-3.5 py-2 rounded-xl border border-white/[0.12] hover:border-white/[0.24] transition-all duration-200 bg-zinc-900/70 hover:bg-zinc-800/80 active:scale-95 ds-focus"
               title={resumeButtonText}
             >
-              <Linkedin className="w-3.5 h-3.5 text-[#0077b5]" />
+              <Linkedin className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
               <span>{resumeButtonText}</span>
-              <ArrowUpRight className="w-3 h-3 text-zinc-500" />
+              <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover:text-white transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           )}
 
           <a
             href={ctaHref}
-            className="flex items-center gap-1 text-xs font-semibold bg-white text-black px-3.5 py-1.5 rounded-lg hover:bg-zinc-200 transition-all duration-200 hover:scale-[1.03] active:scale-[0.98] shadow-sm"
+            className="group flex items-center gap-1.5 text-xs font-semibold bg-white text-black px-4 py-2 rounded-xl hover:bg-zinc-200 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-sm ds-focus"
           >
             <span>{ctaText}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            {ctaHref.startsWith('http') ? (
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            ) : (
+              <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            )}
           </a>
         </div>
 
@@ -318,7 +322,7 @@ export function Navbar({ status, siteName, cvUrl, headerSettings }: NavbarProps)
                 rel="noreferrer"
                 className="flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white py-2"
               >
-                <Linkedin className="w-3.5 h-3.5 text-[#0077b5]" />
+                <Linkedin className="w-3.5 h-3.5 text-zinc-400" />
                 <span>{resumeButtonText}</span>
                 <ArrowUpRight className="w-3 h-3 text-zinc-500" />
               </a>

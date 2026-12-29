@@ -44,9 +44,9 @@ export function TerminalCard({ handle, terminalSettings }: TerminalCardProps) {
   };
 
   return (
-    <div className="py-12 border-t border-white/5">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="rounded-2xl bg-black border border-white/10 overflow-hidden shadow-2xl">
+    <div className="ds-section py-12 md:py-16">
+      <div className="ds-container">
+        <div className="ds-card bg-black/90 overflow-hidden shadow-2xl">
           {/* Terminal header */}
           <div className="flex items-center justify-between px-4 py-3 bg-zinc-900/90 border-b border-white/5">
             <div className="flex items-center gap-2">

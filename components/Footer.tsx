@@ -49,13 +49,13 @@ export function Footer({
   };
 
   return (
-    <footer className="pt-14 pb-12 border-t border-white/10 bg-black/70 relative z-10">
-      <div className="max-w-6xl mx-auto px-6 space-y-10">
+    <footer className="py-14 border-t border-white/[0.07] bg-black/70 relative z-10">
+      <div className="ds-container space-y-10">
         {/* Main Row */}
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
           {/* Brand & Mission Tagline */}
           <div className="space-y-3 max-w-md">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
+            <Link href="/" className="inline-flex items-center gap-2.5 group rounded-lg ds-focus">
               <BrandLogo style="tc1-balanced" className="w-6 h-6 rounded-lg p-1" />
               <span className="font-semibold text-sm tracking-tight text-white group-hover:text-zinc-200 transition-colors">
                 {siteName || 'sv7.dev'}
@@ -73,7 +73,7 @@ export function Footer({
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="hover:text-white transition-colors whitespace-nowrap"
+                  className="hover:text-white transition-colors whitespace-nowrap rounded ds-focus"
                 >
                   {link.name}
                 </Link>
@@ -88,7 +88,7 @@ export function Footer({
                     <Link
                       key={idx}
                       href={link.url}
-                      className="hover:text-white transition-colors whitespace-nowrap"
+                      className="hover:text-white transition-colors whitespace-nowrap rounded ds-focus"
                     >
                       {link.name}
                     </Link>
@@ -100,7 +100,7 @@ export function Footer({
                     href={link.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-1"
+                    className="hover:text-white transition-colors whitespace-nowrap inline-flex items-center gap-1 rounded ds-focus"
                   >
                     <span>{link.name}</span>
                   </a>
@@ -110,12 +110,12 @@ export function Footer({
         </div>
 
         {/* Bottom Sub-bar */}
-        <div className="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <div className="pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {currentYear} {copyrightName}. All rights reserved.</p>
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-zinc-500 hover:text-white transition-colors text-xs group"
+            className="flex items-center gap-1.5 text-zinc-400 hover:text-white transition-colors text-xs group px-2.5 py-1.5 rounded-lg border border-transparent hover:border-white/[0.10] ds-focus"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />

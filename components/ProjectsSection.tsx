@@ -68,25 +68,25 @@ export function ProjectsSection({
   }
 
   return (
-    <section id="projects" className="pt-8 pb-14 md:pt-10 md:pb-16 border-t border-white/5 relative">
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="projects" className="ds-section">
+      <div className="ds-container">
         {/* Section Header */}
-        <div className="mb-6 md:mb-8">
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-1.5">
+        <div className="ds-section-header">
+          <div className="ds-section-eyebrow">
             <FolderGit2 className="w-4 h-4 text-white" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">
+          <h2 className="ds-section-title">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs md:text-sm text-zinc-400 mt-1.5 max-w-2xl leading-relaxed">
+            <p className="ds-section-subtitle">
               {subtitle}
             </p>
           )}
         </div>
 
-        {/* Category Filter Pills (Only shown when there are more than 3 projects across distinct categories) */}
+        {/* Category Filter Pills (Interactive controls use rounded-full) */}
         {safeProjects.length > 3 && categories.length > 2 && (
           <div className="flex flex-wrap items-center gap-2 mb-8">
             {categories.map((cat) => {
@@ -102,15 +102,15 @@ export function ProjectsSection({
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-2 ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-2 ds-focus ${
                     isSelected
                       ? 'bg-white text-black font-semibold shadow-sm scale-[1.02]'
-                      : 'bg-zinc-900/80 text-zinc-400 border border-white/10 hover:text-white hover:border-white/20 hover:bg-zinc-800'
+                      : 'bg-zinc-900/80 text-zinc-400 border border-white/[0.10] hover:text-white hover:border-white/[0.22] hover:bg-zinc-800/90'
                   }`}
                 >
                   <span>{cat}</span>
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                    className={`text-[10px] font-mono tabular-nums px-1.5 py-0.5 rounded-full ${
                       isSelected
                         ? 'bg-black/15 text-black font-bold'
                         : 'bg-zinc-800 text-zinc-400'
@@ -141,12 +141,12 @@ export function ProjectsSection({
                     setActiveModalProject(project);
                   }
                 }}
-                className="group relative rounded-2xl bg-zinc-900/40 border border-white/10 hover:border-white/25 overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1.5 flex flex-col justify-between cursor-pointer backdrop-blur-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="group relative ds-card-interactive ds-focus overflow-hidden flex flex-col justify-between cursor-pointer"
               >
                 <div>
                   {/* Project Visual Image Banner */}
                   {showImages && project.imageUrl && (
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 border-b border-white/5">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-zinc-950 border-b border-white/[0.07]">
                       <img
                         src={project.imageUrl}
                         alt={project.title}
@@ -156,12 +156,12 @@ export function ProjectsSection({
                       <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/30 to-transparent pointer-events-none" />
 
                       <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
-                        <span className="text-[11px] font-mono text-zinc-300 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/10">
+                        <span className="text-[11px] font-mono text-zinc-200 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/[0.10]">
                           {project.category || 'General'}
                         </span>
 
                         {project.featured && (
-                          <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 backdrop-blur-md border border-amber-400/30 px-2.5 py-0.5 rounded-full">
+                          <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-amber-300 bg-amber-400/15 backdrop-blur-md border border-amber-400/30 px-2.5 py-1 rounded-md">
                             <Sparkles className="w-3 h-3 text-amber-400" />
                             <span>Featured</span>
                           </span>
@@ -181,15 +181,15 @@ export function ProjectsSection({
                     </div>
                   )}
 
-                <div className="p-5 sm:p-6">
+                <div className="p-6">
                   {(!showImages || !project.imageUrl) && (
                     <div className="flex items-start justify-between gap-4 mb-3">
-                      <span className="text-xs font-mono text-zinc-300 px-3 py-1 rounded-full bg-zinc-800/80 border border-white/10">
+                      <span className="ds-chip">
                         {project.category || 'General'}
                       </span>
 
                       {project.featured && (
-                        <span className="flex items-center gap-1.5 text-[11px] font-medium text-amber-300 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded-full">
+                        <span className="flex items-center gap-1.5 text-[11px] font-medium text-amber-300 bg-amber-400/10 border border-amber-400/20 px-2.5 py-1 rounded-md">
                           <Sparkles className="w-3 h-3" />
                           Featured
                         </span>
@@ -197,24 +197,24 @@ export function ProjectsSection({
                     </div>
                   )}
 
-                  <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-zinc-200 transition-colors mb-1.5 tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-zinc-100 transition-colors mb-2 tracking-tight">
                     {project.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3 mb-4">
+                  <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
                 </div>
               </div>
 
-              <div className="px-5 pb-5 sm:px-6 sm:pb-6">
+              <div className="px-6 pb-6">
                 {/* Tags */}
                 {Array.isArray(project.tags) && project.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mb-4">
+                  <div className="flex flex-wrap gap-1.5 mb-5">
                     {project.tags.map((tag, idx) => (
                       <span
                         key={idx}
-                        className="text-[11px] font-mono text-zinc-400 bg-zinc-800/40 px-2 py-0.5 rounded border border-white/5"
+                        className="ds-chip"
                       >
                         {tag}
                       </span>
@@ -223,8 +223,8 @@ export function ProjectsSection({
                 )}
 
                 {/* Footer links */}
-                <div className="flex items-center justify-between pt-3 border-t border-white/5 text-xs">
-                  <span className="text-zinc-400 group-hover:text-white transition-colors flex items-center gap-1 font-medium">
+                <div className="flex items-center justify-between pt-4 border-t border-white/[0.07] text-xs">
+                  <span className="text-zinc-300 group-hover:text-white transition-colors flex items-center gap-1.5 font-medium">
                     <span>Architecture &amp; Specs</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
@@ -235,8 +235,9 @@ export function ProjectsSection({
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                        className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors ds-focus"
                         title="Source Code"
+                        aria-label={`${project.title} source code`}
                       >
                         <Github className="w-4 h-4" />
                       </a>
@@ -245,8 +246,9 @@ export function ProjectsSection({
                       project.demoUrl.startsWith('/') ? (
                         <Link
                           href={project.demoUrl}
-                          className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                          className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors ds-focus"
                           title="Interactive 3D CAD Lab"
+                          aria-label={`${project.title} interactive 3D CAD Lab`}
                         >
                           <Box className="w-4 h-4 text-cyan-400" />
                         </Link>
@@ -255,8 +257,9 @@ export function ProjectsSection({
                           href={project.demoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
+                          className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors ds-focus"
                           title="External Project Link"
+                          aria-label={`${project.title} external link`}
                         >
                           <ExternalLink className="w-4 h-4" />
                         </a>

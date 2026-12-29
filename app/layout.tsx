@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo_Black } from 'next/font/google';
+import { Archivo_Black, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { getContent } from '@/lib/content';
 import { Analytics } from '@vercel/analytics/next';
@@ -11,6 +11,18 @@ const archivoBlack = Archivo_Black({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-archivo-black',
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jakarta',
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-jetbrains-mono',
 });
 
 const botIdProtectedRoutes = [
@@ -179,7 +191,7 @@ export default async function RootLayout({
   }
 
   return (
-    <html lang="en" className={`dark scroll-smooth ${archivoBlack.variable}`}>
+    <html lang="en" className={`dark scroll-smooth ${plusJakartaSans.variable} ${jetBrainsMono.variable} ${archivoBlack.variable}`}>
       <head>
         <BotIdClient protect={botIdProtectedRoutes} />
         {customFavicon ? (

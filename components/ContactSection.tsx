@@ -137,26 +137,26 @@ export function ContactSection({
 
   const renderSocialIcon = (nameOrIcon: string) => {
     const lower = nameOrIcon.toLowerCase();
-    if (lower.includes('git')) return <Github className="w-4 h-4" />;
-    if (lower.includes('link')) return <Linkedin className="w-4 h-4" />;
-    if (lower.includes('insta')) return <Instagram className="w-4 h-4 text-pink-400" />;
-    if (lower.includes('twit') || lower.includes('x')) return <Twitter className="w-4 h-4" />;
-    return <ArrowUpRight className="w-4 h-4 text-zinc-400" />;
+    if (lower.includes('git')) return <Github className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />;
+    if (lower.includes('link')) return <Linkedin className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />;
+    if (lower.includes('insta')) return <Instagram className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />;
+    if (lower.includes('twit') || lower.includes('x')) return <Twitter className="w-4 h-4 text-zinc-300 group-hover:text-white transition-colors" />;
+    return <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />;
   };
 
   return (
-    <section id="contact" className="py-14 md:py-16 border-t border-white/5 relative bg-mesh">
-      <div className="max-w-5xl mx-auto px-6">
+    <section id="contact" className="ds-section bg-mesh">
+      <div className="ds-container">
         {/* Section Header */}
-        <div className="mb-10">
-          <div className="flex items-center gap-2 text-xs font-mono text-zinc-400 uppercase tracking-widest mb-2">
+        <div className="ds-section-header">
+          <div className="ds-section-eyebrow">
             <MessageSquare className="w-4 h-4 text-white" />
             <span>{eyebrow}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white">
+          <h2 className="ds-section-title">
             {title}
           </h2>
-          <p className="text-sm md:text-base text-zinc-400 mt-2 max-w-xl leading-relaxed">
+          <p className="ds-section-subtitle max-w-xl">
             {subtitle ||
               contactMessage ||
               'Open for select consulting, high-impact systems architecture, and engineering advisory.'}
@@ -164,11 +164,11 @@ export function ContactSection({
         </div>
 
         {/* Two-Column Responsive Balanced Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* Left Column (7 cols): Contact Form */}
-          <div className="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-zinc-900/40 border border-white/10 backdrop-blur-xl shadow-xl flex flex-col justify-between">
+          <div className="lg:col-span-7 p-6 sm:p-8 ds-card shadow-xl flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/[0.08]">
                 <div>
                   <h3 className="text-lg font-bold text-white tracking-tight">{formTitle}</h3>
                   <p className="text-xs text-zinc-400 mt-0.5">
@@ -192,67 +192,71 @@ export function ContactSection({
                   </p>
                   <button
                     onClick={() => setSubmitted(false)}
-                    className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white underline pt-4 font-mono transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs text-zinc-300 hover:text-white underline pt-4 font-mono transition-colors rounded ds-focus"
                   >
                     <span>Send Another Message</span>
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleFormSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
-                        Your Name
+                      <label htmlFor="contact-name" className="block text-xs font-mono text-zinc-300 mb-1.5 uppercase tracking-wider">
+                        Your Name <span className="text-zinc-500">*</span>
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         placeholder="Jane Doe"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all duration-200"
+                        className="ds-input"
                         required
                       />
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
-                        Your Email (for reply)
+                      <label htmlFor="contact-email" className="block text-xs font-mono text-zinc-300 mb-1.5 uppercase tracking-wider">
+                        Your Email <span className="text-zinc-500">*</span>
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         placeholder="jane@example.com"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all duration-200"
+                        className="ds-input"
                         required
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
-                      {subjectLabel}
+                    <label htmlFor="contact-subject" className="block text-xs font-mono text-zinc-300 mb-1.5 uppercase tracking-wider">
+                      {subjectLabel} <span className="text-zinc-500">*</span>
                     </label>
                     <input
+                      id="contact-subject"
                       type="text"
                       placeholder={subjectPlaceholder}
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all duration-200"
+                      className="ds-input"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-[11px] font-mono text-zinc-400 mb-1.5 uppercase tracking-wider">
-                      {messageLabel}
+                    <label htmlFor="contact-message" className="block text-xs font-mono text-zinc-300 mb-1.5 uppercase tracking-wider">
+                      {messageLabel} <span className="text-zinc-500">*</span>
                     </label>
                     <textarea
+                      id="contact-message"
                       rows={4}
                       placeholder={messagePlaceholder}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-white/10 text-base sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all duration-200 resize-none leading-relaxed"
+                      className="ds-input resize-none leading-relaxed"
                       required
                     />
                   </div>
@@ -271,7 +275,7 @@ export function ContactSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="group w-full flex items-center justify-center gap-2 bg-white text-black font-semibold text-xs py-3.5 rounded-xl hover:bg-zinc-200 transition-all duration-200 hover:scale-[1.008] active:scale-[0.99] shadow-md disabled:opacity-50 mt-2"
+                    className="group w-full ds-btn-primary ds-focus py-3 text-xs disabled:opacity-50 mt-2"
                   >
                     <span>{submitting ? 'Delivering...' : submitButtonText}</span>
                     <Send className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -280,7 +284,7 @@ export function ContactSection({
               )}
             </div>
 
-            <div className="pt-4 mt-6 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-500 font-mono">
+            <div className="pt-4 mt-6 border-t border-white/[0.07] flex items-center justify-between text-[11px] text-zinc-400 font-mono">
               <span className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Private &amp; Direct Channel</span>
@@ -290,9 +294,9 @@ export function ContactSection({
           </div>
 
           {/* Right Column (5 cols): Direct Channels & Context */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-6">
             {/* Direct Email Card */}
-            <div className="p-6 rounded-3xl bg-zinc-900/40 border border-white/10 backdrop-blur-xl shadow-lg relative overflow-hidden group">
+            <div className="p-6 ds-card shadow-lg relative overflow-hidden group">
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-white" />
@@ -312,11 +316,11 @@ export function ContactSection({
                 {responseDisclaimer} Prefer writing directly via your email client? Inquiries routed directly or via the form above are received into private inbox.
               </p>
 
-              <div className="mt-4 pt-4 border-t border-white/10 flex items-center gap-2">
+              <div className="mt-5 pt-4 border-t border-white/[0.08] flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-all active:scale-95"
+                  className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.12] hover:border-white/[0.24] text-xs font-mono text-zinc-200 hover:text-white transition-all active:scale-95 ds-focus"
                 >
                   {copied ? (
                     <>
@@ -333,7 +337,7 @@ export function ContactSection({
 
                 <a
                   href={`mailto:${displayEmail}`}
-                  className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition-all shrink-0 active:scale-95 shadow-sm"
+                  className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-zinc-200 text-xs font-semibold transition-all shrink-0 active:scale-95 shadow-sm ds-focus"
                 >
                   <span>Compose</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -342,22 +346,22 @@ export function ContactSection({
             </div>
 
             {/* Connected Digital Networks Grid */}
-            <div className="space-y-2">
-              <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-500 px-1">
+            <div className="space-y-2.5">
+              <span className="block text-[10px] font-mono uppercase tracking-wider text-zinc-400 px-1">
                 Verified External Channels
               </span>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {effectiveSocials.map((social) => (
                   <a
                     key={social.name}
                     href={social.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-3.5 rounded-2xl bg-zinc-900/40 border border-white/5 hover:border-white/20 hover:bg-zinc-800/80 transition-all duration-200 flex items-center justify-between group shadow-sm"
+                    className="p-3.5 ds-card-interactive ds-focus flex items-center justify-between group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-7 h-7 rounded-lg bg-white/5 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-white">
+                      <div className="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/[0.07] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform text-white">
                         {renderSocialIcon(social.icon || social.name)}
                       </div>
                       <span className="text-xs font-medium text-zinc-300 group-hover:text-white truncate">

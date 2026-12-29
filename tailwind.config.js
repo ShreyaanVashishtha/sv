@@ -15,10 +15,14 @@ module.exports = {
           DEFAULT: "#27272a",
           foreground: "#a1a1aa",
         },
-        border: "#27272a",
+        border: {
+          DEFAULT: "rgba(255, 255, 255, 0.10)",
+          subtle: "rgba(255, 255, 255, 0.07)",
+          strong: "rgba(255, 255, 255, 0.22)",
+        },
         card: {
-          DEFAULT: "#121215",
-          hover: "#18181d",
+          DEFAULT: "#111114",
+          hover: "#16161a",
           foreground: "#fafafa",
         },
         primary: {
@@ -39,6 +43,7 @@ module.exports = {
           "sans-serif",
         ],
         sans: [
+          "var(--font-jakarta)",
           "-apple-system",
           "BlinkMacSystemFont",
           "San Francisco",
@@ -48,6 +53,7 @@ module.exports = {
           "sans-serif",
         ],
         mono: [
+          "var(--font-jetbrains-mono)",
           "SF Mono",
           "ui-monospace",
           "Menlo",
@@ -59,7 +65,7 @@ module.exports = {
       boxShadow: {
         glow: "0 0 40px -10px rgba(255, 255, 255, 0.08)",
         "card-subtle": "0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08)",
-        "card-hover": "0 8px 30px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.16)",
+        "card-hover": "0 12px 32px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.18)",
       },
     },
   },

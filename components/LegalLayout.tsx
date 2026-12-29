@@ -51,7 +51,7 @@ export function LegalLayout({
   ];
 
   return (
-    <div className="min-h-screen bg-[#050505] text-zinc-100 selection:bg-white/20 selection:text-white flex flex-col relative overflow-x-hidden">
+    <div className="min-h-screen bg-background text-zinc-100 selection:bg-white/20 selection:text-white flex flex-col relative overflow-x-hidden">
       {/* Top Background Ambient Lighting */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-gradient-to-b from-white/[0.04] to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
 
@@ -64,12 +64,12 @@ export function LegalLayout({
       />
 
       {/* Hero Header */}
-      <main className="flex-1 pt-32 pb-20 px-6 max-w-5xl mx-auto w-full">
+      <main className="flex-1 pt-32 pb-20 ds-container">
         {/* Back Link */}
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors group px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/5 hover:border-white/20"
+            className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors group px-3.5 py-2 rounded-xl bg-white/[0.03] border border-white/[0.10] hover:border-white/[0.22] ds-focus"
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" />
             <span>Return to Portfolio</span>
@@ -140,7 +140,7 @@ export function LegalLayout({
         </header>
 
         {/* Document Content Container */}
-        <div className="bg-zinc-950/70 border border-white/10 rounded-3xl p-6 sm:p-10 backdrop-blur-xl shadow-2xl space-y-10">
+        <div className="ds-card p-6 sm:p-10 shadow-2xl space-y-10">
           {children}
 
           {/* Contact / Inquiries Box */}
